@@ -1,0 +1,36 @@
+name: Check dist is up to date
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifests
+        run: |
+          python3 - <<'PY'
+          import json, re, pathlib, yaml
+          p = json.load(open('.claude-plugin/plugin.json'))
+          m = json.load(open('.claude-plugin/marketplace.json'))
+          assert re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', p['name'])
+          assert [e['name'] for e in m['plugins']] == [p['name']]
+          for s in pathlib.Path('skills').glob('*/SKILL.md'):
+              fm = yaml.safe_load(s.read_text().split('---')[1])
+              assert fm['name'] == s.parent.name, s
+              assert 0 < len(fm['description']) <= 200, (s, len(fm['description']))
+          print('manifests ok')
+          PY
+      - name: Rebuild and compare contents
+        run: |
+          mkdir -p /tmp/committed && cp dist/*.zip /tmp/committed/
+          ./scripts/build.sh
+          python3 - <<'PY'
+          import zipfile, sys
+          def contents(f):
+              z = zipfile.ZipFile(f)
+              return {n: z.read(n) for n in z.namelist()}
+          stale = [n for n in ('dodin.zip', 'dodin-menu.zip')
+                   if contents(f'/tmp/committed/{n}') != contents(f'dist/{n}')]
+          if stale:
+              sys.exit(f"dist/ is stale ({', '.join(stale)}): run scripts/build.sh and commit")
+          print('dist up to date')
+          PY

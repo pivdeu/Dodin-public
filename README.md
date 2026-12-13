@@ -2,20 +2,35 @@
 
 **for tables worth setting** · [dodin.app](https://dodin.app)
 
-Dodin turns your AI into a chef's consultant, guiding you from concept to elaborate menu. It is an [Agent Skill](https://agentskills.io): [`skills/dodin-menu`](skills/dodin-menu).
+Dodin turns your AI into a chef's consultant, guiding you from concept to elaborate menu. This repo is the Dodin plugin and its marketplace: the [`dodin-menu`](skills/dodin-menu) skill, and soon the Dodin connector that remembers your menus.
 
 ## Install
 
-**Claude app** (claude.ai, desktop, mobile): download [`dodin-menu.zip`](https://github.com/pivdeu/Dodin-public/raw/main/dodin-menu.zip), then **Plugins → Add → Upload plugin** (older layout: **Customize → Skills → Upload a skill**). Code execution must be on.
+**Claude app** (claude.ai, desktop, mobile)
+- **Customize → Plugins → Add → Add marketplace**, enter `pivdeu/Dodin-public`, then install **dodin**. Updates arrive with the marketplace.
+- Or download [`dist/dodin.zip`](https://github.com/pivdeu/Dodin-public/raw/main/dist/dodin.zip) and choose **Upload plugin** instead.
 
-**ChatGPT** (Business, Enterprise, Edu): **Plugins → Skills → Add → Upload from your computer**, with the same zip.
+**Claude Code**
 
-**Claude Code, Codex and other agents:**
-
-```sh
-npx skills add pivdeu/Dodin-public
+```
+/plugin marketplace add pivdeu/Dodin-public
+/plugin install dodin@dodin
 ```
 
-or by hand: unzip `dodin-menu.zip` into `~/.claude/skills` (Claude Code) or `~/.agents/skills` (Codex and others).
+**ChatGPT**: upload [`dist/dodin.zip`](https://github.com/pivdeu/Dodin-public/raw/main/dist/dodin.zip) under **Plugins → Add ZIP file**, or the skill alone, [`dist/dodin-menu.zip`](https://github.com/pivdeu/Dodin-public/raw/main/dist/dodin-menu.zip), under **Plugins → Skills → Upload** (Business, Enterprise, Edu).
+
+**Codex and other agents**: `npx skills add pivdeu/Dodin-public`, or unzip `dist/dodin-menu.zip` into `~/.agents/skills`.
 
 Then start a new chat and describe a dinner you're planning.
+
+## Layout
+
+```
+.claude-plugin/plugin.json        the plugin manifest
+.claude-plugin/marketplace.json   this repo as a marketplace (plugin source: ./)
+skills/dodin-menu/                the skill (source of truth)
+dist/                             built zips; do not edit
+scripts/build.sh                  rebuilds dist/
+```
+
+After changing anything under `skills/` or `.claude-plugin/`, run `scripts/build.sh` and commit `dist/` with it. CI checks that `dist/` is up to date. Bump `version` in `plugin.json` for each release, so installed copies update.
