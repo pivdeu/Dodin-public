@@ -1,0 +1,12 @@
+{
+  "name": "dodin",
+  "description": "Dodin, for tables worth setting.",
+  "owner": { "name": "PIVD", "url": "https://dodin.app" },
+  "plugins": [
+    {
+      "name": "dodin",
+      "source": "./",
+      "description": "Turn your AI into a chef's consultant, guiding you from concept to elaborate menu."
+    }
+  ]
+}
