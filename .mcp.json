@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dodin": {
+      "type": "http",
+      "url": "https://api.dodin.app/mcp"
+    }
+  }
+}

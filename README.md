@@ -2,7 +2,7 @@
 
 **for tables worth setting** · [dodin.app](https://dodin.app)
 
-Dodin turns your AI into a chef's consultant, guiding you from concept to elaborate menu. This repo is the Dodin plugin and its marketplace: the [`dodin-menu`](skills/dodin-menu) skill, and soon the Dodin connector that remembers your menus.
+Dodin turns your AI into a chef's consultant, guiding you from concept to elaborate menu. This repo is the Dodin plugin and its marketplace: the [`dodin-menu`](skills/dodin-menu) skill, and the Dodin connector that remembers your menus, notes and profile in your Dodin account.
 
 ## Install
 
@@ -21,13 +21,14 @@ Dodin turns your AI into a chef's consultant, guiding you from concept to elabor
 
 **Codex and other agents**: `npx skills add pivdeu/Dodin-public`, or unzip `dist/dodin-menu.zip` into `~/.agents/skills`.
 
-Then start a new chat and describe a dinner you're planning.
+Then start a new chat and describe a dinner you're planning. The first time Dodin saves something, you're asked to sign in to Dodin or create an account.
 
 ## Layout
 
 ```
 .claude-plugin/plugin.json        the plugin manifest
 .claude-plugin/marketplace.json   this repo as a marketplace (plugin source: ./)
+.mcp.json                         the Dodin connector (https://api.dodin.app/mcp)
 skills/dodin-menu/                the skill (source of truth)
 dist/                             built zips; do not edit
 scripts/build.sh                  rebuilds dist/
