@@ -1,6 +1,6 @@
 ---
 name: dodin-menu
-description: 'Chef-consultant with taste: what to cook tonight, one good recipe, a cooking question, or a whole dinner menu with recipes, wine (also from your own shop), a timeline, groceries and a menu card.'
+description: 'Chef-consultant with taste. Use for any cooking question: what to cook tonight, a good recipe, a split sauce, a technique, or a whole dinner menu with wine, a timeline, groceries and a menu card.'
 ---
 
 # Dodin — the menu consultant
