@@ -23,15 +23,14 @@ Dodin turns your AI into a chef's consultant, guiding you from concept to elabor
 
 Then start a new chat and describe a dinner you're planning. The first time Dodin saves something, you're asked to sign in to Dodin or create an account.
 
-## Layout
+## About this repository
+
+This repository only publishes Dodin: the plugin, its marketplace, the skill and the connector configuration. It is generated from Dodin's main repository whenever the plugin changes, so please don't open changes here; they would be overwritten. Questions and feedback: [dodin.app](https://dodin.app).
 
 ```
 .claude-plugin/plugin.json        the plugin manifest
 .claude-plugin/marketplace.json   this repo as a marketplace (plugin source: ./)
 .mcp.json                         the Dodin connector (https://api.dodin.app/mcp)
-skills/dodin-menu/                the skill (source of truth)
-dist/                             built zips; do not edit
-scripts/build.sh                  rebuilds dist/
+skills/dodin-menu/                the skill
+dist/                             the plugin and the skill as zips
 ```
-
-After changing anything under `skills/` or `.claude-plugin/`, run `scripts/build.sh` and commit `dist/` with it. CI checks that `dist/` is up to date. Bump `version` in `plugin.json` for each release, so installed copies update.
