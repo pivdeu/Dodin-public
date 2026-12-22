@@ -8,7 +8,7 @@ Dodin turns your AI into a chef's consultant, guiding you from concept to elabor
 
 **Claude app** (claude.ai, desktop, mobile)
 - **Customize → Plugins → Add → Add marketplace**, enter `pivdeu/Dodin-public`, then install **dodin**. Updates arrive with the marketplace.
-- Or download [`dist/dodin.zip`](https://github.com/pivdeu/Dodin-public/raw/main/dist/dodin.zip) and choose **Upload plugin** instead.
+- Or download [dodin.zip](https://dodin.app/dodin.zip) and choose **Upload plugin** instead.
 
 **Claude Code**
 
@@ -17,9 +17,9 @@ Dodin turns your AI into a chef's consultant, guiding you from concept to elabor
 /plugin install dodin@dodin
 ```
 
-**ChatGPT**: upload [`dist/dodin.zip`](https://github.com/pivdeu/Dodin-public/raw/main/dist/dodin.zip) under **Plugins → Add ZIP file**, or the skill alone, [`dist/dodin-menu.zip`](https://github.com/pivdeu/Dodin-public/raw/main/dist/dodin-menu.zip), under **Plugins → Skills → Upload** (Business, Enterprise, Edu).
+**ChatGPT**: upload [dodin.zip](https://dodin.app/dodin.zip) under **Plugins → Add ZIP file**, or the skill alone, [dodin-menu.zip](https://dodin.app/dodin-menu.zip), under **Plugins → Skills → Upload** (Business, Enterprise, Edu).
 
-**Codex and other agents**: `npx skills add pivdeu/Dodin-public`, or unzip `dist/dodin-menu.zip` into `~/.agents/skills`.
+**Codex and other agents**: `npx skills add pivdeu/Dodin-public`, or unzip [dodin-menu.zip](https://dodin.app/dodin-menu.zip) into `~/.agents/skills`.
 
 Then start a new chat and describe a dinner you're planning. The first time Dodin saves something, you're asked to sign in to Dodin or create an account.
 
@@ -38,5 +38,4 @@ This repository only publishes Dodin: the plugin, its marketplace, the skill and
 .claude-plugin/marketplace.json   this repo as a marketplace (plugin source: ./)
 .mcp.json                         the Dodin connector (https://api.dodin.app/mcp)
 skills/dodin-menu/                the skill
-dist/                             the plugin and the skill as zips
 ```
