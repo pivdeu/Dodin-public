@@ -4,8 +4,8 @@ The menu is the product, and these are its parts. They all come **from the menu
 document** (`menu-format.md`), never from memory: finish the document first.
 
 **With the Dodin connector**, the saved menu's link is the deliverable. Its page
-shows the guest card (printable), the recipes, the timeline and a grocery list
-whose ticks sync between phones. Save with `status: ready`, give the link, and
+shows the recipes, the timeline, a grocery list whose ticks sync between phones,
+and the guest card with its own link and PDF. Save with `status: ready`, give the link, and
 don't make artifacts of the same content: they would be copies that go stale.
 Make one only for something the page doesn't do, such as a card in a style the
 user asks for.

@@ -25,7 +25,7 @@ Then start a new chat and describe a dinner you're planning. The first time Dodi
 
 ## What it stores, fetches and runs
 
-- **With the connector**, your assistant saves your menus, food notes and cooking profile (such as region, kitchen, dislikes and wine shop) to your Dodin account at `api.dodin.app`. It looks there before proposing a menu, so it can take earlier dinners into account. Anyone who has a menu's link can open that menu.
+- **With the connector**, your assistant saves your menus, food notes and cooking profile (such as region, kitchen, dislikes and wine shop) to your Dodin account at `api.dodin.app`. It looks there before proposing a menu, so it can take earlier dinners into account. Each menu has a link for the host, which opens the whole menu, and a guest link, which shows only the menu card. Anyone who has a link can open it.
 - **Without it**, nothing goes to Dodin. The menu stays in the chat, in an artifact, or in local markdown files.
 - **Scripts** the assistant may run, all Python without extra packages: `fetch_recipe.py` and `shop_catalog.py` fetch recipe pages and wine shop pages you or the assistant picked; `validate.py` checks a menu and `render.py` makes a printable card, both offline.
 

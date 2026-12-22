@@ -115,9 +115,11 @@ think about files or ids.
   you opened, save it with its id. If several fit, ask which. If none does, say
   so instead of starting a new one.
 - **Give the link** exactly as `save_menu` returned it, when the menu is first
-  saved and when it is finished. The page has the printable guest card, the
-  recipes and a grocery list to tick in the shop. Anyone with the link sees
-  all of it, so for guests, suggest printing the card.
+  saved and when it is finished. That page is the host's: recipes, a grocery
+  list to tick in the shop, and a preview of what guests see. Anyone with the
+  link sees all of it. For guests there is `guest_link`, which shows only the
+  menu card; `guest_link` + `/menu.pdf` is the card as a PDF to print. The host
+  chooses on their own page whether title, wine and moments show.
 - **Remember the cook.** Lasting facts (region, kitchen, dislikes, diets of
   regular guests, wine shop) go to `update_profile`. A `## Section` you send
   replaces that whole section, so include what it already said.
