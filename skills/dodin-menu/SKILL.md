@@ -98,7 +98,8 @@ change the document first (`references/editing.md`). That keeps the guest menu,
 recipes and grocery list in agreement after the fifth edit.
 
 **With the Dodin connector** (tools named `find_menus`, `open_menu`,
-`save_menu`, `add_note`, `find_notes`, `get_profile`, `update_profile`), Dodin
+`save_menu`, `delete_menu`, `restore_menu`, `add_note`, `find_notes`,
+`edit_note`, `delete_note`, `get_profile`, `update_profile`), Dodin
 remembers the user's dinners. Use it quietly; the user should never have to
 think about files or ids.
 
@@ -123,6 +124,13 @@ think about files or ids.
 - **Remember the cook.** Lasting facts (region, kitchen, dislikes, diets of
   regular guests, wine shop) go to `update_profile`. A `## Section` you send
   replaces that whole section, so include what it already said.
+- **Delete or correct only what was asked.** Look the menu or note up first. If
+  exactly one fits, do it and say what went; if several fit, ask which and
+  delete nothing yet. A deleted menu can come back for 30 days
+  (`restore_menu`): say so. A wrong note gets `edit_note`, not a second note.
+  Deleting the account or downloading all data is the user's own step, at
+  api.dodin.app/account and api.dodin.app/account/export: point there, and
+  don't empty the account menu by menu instead.
 - **Keep no second copy** in local files.
 - **If a call fails** or the user isn't signed in, say so in one line, carry on
   with the menu, and keep it as below. Never say something is saved unless the
