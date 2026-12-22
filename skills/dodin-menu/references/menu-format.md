@@ -65,6 +65,12 @@ The brief and constraints, the direction chosen, decisions worth remembering.
 After the dinner: what worked, what guests said.
 ```
 
+**One recipe to keep** is a menu with a single course: the dish as the title,
+`count` for the servings, `status: served` if they have made it and otherwise
+`idea`, `## 1. Dessert — Lemon tart` (or whatever course it
+is), and the recipe under it. Leave out the rest: no tagline, wine, timeline or
+groceries unless the user wants them.
+
 ## What the shape means
 
 - **Front matter.** `title`; `date` as `2026-11-21` (leave it out if unknown);

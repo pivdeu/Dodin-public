@@ -128,7 +128,9 @@ def check(menu: Menu) -> tuple[list[str], list[str]]:
             warnings.append(f"groceries list '{h}' more than once: merge it")
         if any("- [" not in x for s in menu.of("groceries") for x in s.lines if BULLET.match(x)):
             warnings.append("write groceries as '- [ ] item'")
-    if finished:
+    # One course, no date and no guests: a recipe someone wanted to keep.
+    one_recipe = len(courses) == 1 and not moments and not meta.get("date") and not meta.get("guests")
+    if finished and not one_recipe:
         warnings += [f"the menu is {status} but has no {name}"
                      for name, there in (("Timeline", timeline), ("Groceries", groceries)) if not there]
     return errors, warnings

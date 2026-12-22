@@ -21,7 +21,7 @@ Dodin turns your AI into a chef's consultant, guiding you from concept to elabor
 
 **Codex and other agents**: `npx skills add pivdeu/Dodin-public`, or unzip [dodin-menu.zip](https://dodin.app/dodin-menu.zip) into `~/.agents/skills`.
 
-Then start a new chat and describe a dinner you're planning. The first time Dodin saves something, you're asked to sign in to Dodin or create an account.
+Then start a new chat and describe a dinner you're planning, or ask what to cook tonight. The first time Dodin saves something, you're asked to sign in to Dodin or create an account.
 
 ## What it stores, fetches and runs
 
