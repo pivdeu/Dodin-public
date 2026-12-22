@@ -141,8 +141,9 @@ think about files or ids.
   so instead of starting a new one.
 - **Give the link** exactly as `save_menu` returned it, when the menu is first
   saved and when it is finished. That page is the host's: recipes, a grocery
-  list to tick in the shop, and a preview of what guests see. Anyone with the
-  link sees all of it. For guests there is `guest_link`, which shows only the
+  list to tick in the shop, and a preview of what guests see. Only they can
+  open it, signed in to Dodin in the browser, so never send it to guests. For
+  guests there is `guest_link`, which needs no account and shows only the
   menu card; `guest_link` + `/menu.pdf` is the card as a PDF to print. The host
   chooses on their own page whether title, wine and moments show.
 - **Remember the cook.** Lasting facts (region, kitchen, dislikes, diets of
