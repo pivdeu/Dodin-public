@@ -1,14 +1,19 @@
-# Deliverables as artifacts
+# Deliverables
 
-The menu is the product, and these are its parts. Build them as **artifacts**
-where the environment supports them (pages the user can view, print, restyle
-and choose to share); otherwise as HTML/markdown files in `menus/<slug>/`.
-`python scripts/render.py menus/<slug>` produces plain fallback versions of
-all of them from `menu.json`.
+The menu is the product, and these are its parts. They all come **from the menu
+document** (`menu-format.md`), never from memory: finish the document first.
 
-Build every artifact **from `menu.json`**, not from memory, and update the
-record before the artifact when something changes. That is what keeps them
-in agreement.
+**With the Dodin connector**, the saved menu's link is the deliverable. Its page
+shows the guest card (printable), the recipes, the timeline and a grocery list
+whose ticks sync between phones. Save with `status: ready`, give the link, and
+don't make artifacts of the same content: they would be copies that go stale.
+Make one only for something the page doesn't do, such as a card in a style the
+user asks for.
+
+**Without it**, build the parts as **artifacts** where the environment supports
+them (pages the user can view, print, restyle and choose to share), otherwise as
+files next to the menu. `python scripts/render.py menus/<slug>.md` makes a plain
+guest card.
 
 ## What to make
 
@@ -64,7 +69,7 @@ Mark the user's own bottles as theirs.
 
 ## Presenting
 
-Make the artifacts, then reply in a few lines: what you made, the one or two
-things the host must know before shopping, an invitation to change anything.
+Finish the document, then reply in a few lines: the link or what you made, the
+one or two things the host must know before shopping, an invitation to change anything.
 Don't paste their contents into chat. Publishing or sharing is the user's
 choice; offer it, don't do it unasked if the environment makes pages public.

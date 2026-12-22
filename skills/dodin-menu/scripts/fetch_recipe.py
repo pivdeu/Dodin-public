@@ -7,7 +7,7 @@ with the standard library only. When a page has none, the script says so and
 you extract the recipe yourself with a web-fetch tool, writing the same shape.
 
 Usage:
-  python fetch_recipe.py URL [URL ...] --out menus/<slug>/sources/
+  python fetch_recipe.py URL [URL ...] --out sources/
   python fetch_recipe.py --html saved_page.html --url https://... --out DIR   (offline)
 
 Output: one JSON file per recipe:

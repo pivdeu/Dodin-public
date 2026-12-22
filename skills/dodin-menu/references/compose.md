@@ -40,11 +40,11 @@ citrus and herbs without heaviness."
 Each one is an original dish inspired by the source — a thoughtful
 reimagination that serves the signature move, not a copy with tweaks.
 
-Each recipe (see schema.md): a new `title`, a 1–2 sentence `description`,
-`ingredients` scaled for the guest count (trim portions slightly when there
-are many courses), complete standalone `steps`, `prep_time`, `cook_time`,
-`servings` = guest count, `chef_notes`, what can be made ahead, and the
-`source` it was adapted from (title + url) if there is one.
+Each recipe (shape in `menu-format.md`): a new title, a sentence or two on what
+it is, ingredients scaled for the guest count (trim portions slightly when
+there are many courses), complete standalone steps, times, servings = guest
+count, chef's notes, what can be made ahead, and the source it was adapted from
+(title and link) if there is one.
 
 Principles:
 - **Star first**: define star, supporting richness, contrasting element.
@@ -120,7 +120,7 @@ writes notes only; don't revise the recipe here.
 
 ## After writing
 
-Write the courses and recipes into `menu.json` and run
-`python scripts/validate.py menus/<slug> --fix`. It checks that every dish
-points at a recipe, positions run 1..n, servings match the guest count, and no
-title or description leans on the season.
+Write the courses and recipes into the menu document (`menu-format.md`) and
+check it with `python scripts/validate.py`: courses numbered in order, every
+recipe complete, servings matching the guest count, no title leaning on the
+season. Then save it.

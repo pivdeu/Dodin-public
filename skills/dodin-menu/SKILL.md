@@ -48,14 +48,15 @@ is cooking alone: make-ahead beats à la minute, one oven is one oven.
   cuisine. No adjective stacking, no sales words ("delightful", "elevated",
   "journey").
 - **Do, don't describe.** If you say you'll do something, do it this turn.
-- Once something is in an artifact or file, don't recite it in chat. Say
+- Once something is on the menu page, in an artifact or in a file, don't
+  recite it in chat. Say
   what is worth saying: the trade-off, the unexpected choice, the question.
 
 ## The phases
 
 Four phases, in their natural order. The user can start at any of them, skip
-any, or go back. Read where they are from what they say and what exists
-(`menus/<slug>/`), and start there.
+any, or go back. Read where they are from what they say and what is already
+kept (see *Where menus live*), and start there.
 
 **1. Ideate (diverge).** Understand the occasion: who, how many, where (it
 decides what is in the shops), when, constraints. Ask at most **one** round of
@@ -76,10 +77,11 @@ sing, finishing touches only where they earn their place
 (`references/finishing-touches.md`), and wine (`references/wine.md`). In chat,
 mention at most the one or two moves the host must know before shopping.
 
-**4. Finish.** Produce the deliverables as artifacts
-(`references/deliverables.md`): the printable guest menu, recipe cards, the
-cooking timeline and the grocery list, plus a wine card when there is wine.
-Invite changes.
+**4. Finish.** Complete the menu document with the timeline and the grocery
+list, and hand over what the night needs (`references/deliverables.md`): the
+printable guest menu, the recipes, the timeline, the groceries, and the wines
+when there is wine. With the Dodin connector that is the menu's link; without
+it, artifacts. Invite changes.
 
 **When to pause.** Default: after ideation, after design, after finishing.
 But if the user says "just make the whole thing", "surprise me" or gives a
@@ -88,25 +90,53 @@ change anything. If they arrive with a finished menu and want only wine, or
 only a timeline, do just that. Pausing without being asked is fine only where
 the user's taste genuinely decides the outcome.
 
-## Keeping it consistent
+## Where menus live
 
-Keep one small record per menu, `menus/<slug>/menu.json` (shape in
-`references/schema.md`), and build every artifact from it. When something
-changes, change the record first, then regenerate whatever depends on it
-(`references/editing.md`). That is what keeps the guest menu, recipes and
-grocery list in agreement after the fifth edit.
+Keep **one markdown document per menu** (`references/menu-format.md`) with
+everything in it, and build everything else from it. When something changes,
+change the document first (`references/editing.md`). That keeps the guest menu,
+recipes and grocery list in agreement after the fifth edit.
 
-`python scripts/validate.py menus/<slug> --fix` catches the mechanical
-slips: a course pointing at a recipe that doesn't exist, servings that don't
-match the guest count, a moment referring to a missing course, a "premium"
-bottle that is cheaper than the main pick. It also tidies quantities. Run it
-after writing the record, and fix anything it reports. Without Python, check
-those points yourself.
+**With the Dodin connector** (tools named `find_menus`, `open_menu`,
+`save_menu`, `add_note`, `find_notes`, `get_profile`, `update_profile`), Dodin
+remembers the user's dinners. Use it quietly; the user should never have to
+think about files or ids.
 
-Also keep, next to `menus/`:
-- `profile.md`: region, units, the user's wine shop(s) and how to navigate
-  them, standing preferences;
-- `notes.md`: loose food thoughts the user drops along the way.
+- **Look before you propose.** Read `get_profile` when menu work starts. When
+  the user names guests or refers to an earlier dinner ("the Jansens again",
+  "that fondue"), look with `find_menus`, and `open_menu` what matters. Don't
+  repeat what those guests ate unless asked. `find_notes` may hold an idea
+  for this occasion. If nothing turns up, say so; never invent a past dinner.
+- **Save without asking**, and without announcing it, when a direction is
+  chosen, when the menu is designed, when it is finished, and after every
+  change. The first `save_menu` returns an id: pass it every time after that,
+  or you create a second menu. Always send the whole document.
+- **To continue or change an earlier menu:** find it, open it, change the text
+  you opened, save it with its id. If several fit, ask which. If none does, say
+  so instead of starting a new one.
+- **Give the link** exactly as `save_menu` returned it, when the menu is first
+  saved and when it is finished. The page has the printable guest card, the
+  recipes and a grocery list to tick in the shop. Anyone with the link sees
+  all of it, so for guests, suggest printing the card.
+- **Remember the cook.** Lasting facts (region, kitchen, dislikes, diets of
+  regular guests, wine shop) go to `update_profile`. A `## Section` you send
+  replaces that whole section, so include what it already said.
+- **Keep no second copy** in local files.
+- **If a call fails** or the user isn't signed in, say so in one line, carry on
+  with the menu, and keep it as below. Never say something is saved unless the
+  tool confirmed it.
+
+**Without the connector**, keep the same things as files where you can write
+them: `menus/<slug>.md`, `profile.md` (region, units, kitchen, wine shops and
+how to navigate them, standing preferences) and `notes.md`. Where you can't,
+keep the menu in an artifact or document and tell the user where it is. Don't
+claim it is stored in Dodin.
+
+`python scripts/validate.py FILE` (or `-` to read standard input) catches the
+mechanical slips: servings that don't match the guest count, an ingredient
+missing from the groceries, a section that would land on the guest card by
+accident. Run it before you call a menu finished and fix what it reports.
+Without Python, check those points yourself.
 
 ## Wine
 
@@ -128,8 +158,8 @@ for the venison") is theirs: use it, and work the rest of the pairings around it
 
 ## When the user drifts
 
-A food thought unrelated to this menu: append it to `notes.md` with the date,
-reply "Noted.", carry on. A different occasion: offer to start a separate
+A food thought unrelated to this menu: keep it with `add_note` (without the
+connector, append it to `notes.md` with the date), reply "Noted.", carry on. A different occasion: offer to start a separate
 menu; don't let it reshape this one.
 
 ## Hard rules
@@ -152,6 +182,6 @@ menu; don't let it reshape this one.
 | `references/compose.md` | designing and writing the dishes |
 | `references/finishing-touches.md` | aperitif, bread, cleanser, digestif… |
 | `references/wine.md` | any wine |
-| `references/deliverables.md` | making the artifacts |
+| `references/deliverables.md` | finishing: guest menu, recipes, timeline, groceries |
 | `references/editing.md` | changing anything after the design |
-| `references/schema.md` | writing menu.json |
+| `references/menu-format.md` | writing or saving the menu document |

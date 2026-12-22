@@ -68,7 +68,7 @@ A few searches are usually enough (2–4). Stop when you have what you need.
 **Attribution is real or absent.** Name a source only if you found it in a
 search result or opened it. If the idea is your own, say nothing about a
 source. When a page is paywalled or won't load, use what the search result
-showed, or `python scripts/fetch_recipe.py URL --out menus/<slug>/sources/`
+showed, or `python scripts/fetch_recipe.py URL --out sources/`
 (reads the recipe data many sites embed), or move on.
 
 ## Presenting

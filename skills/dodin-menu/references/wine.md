@@ -55,7 +55,7 @@ Round up for the main course.
 
 ## 2. Browsing the user's shop
 
-When the user names a shop (or `profile.md` has one) and a browser tool is
+When the user names a shop (or the profile has one) and a browser tool is
 available, shop the way a knowledgeable customer would.
 
 **Plan the shelves.** From the pairings you'd make, list what to look for
@@ -88,7 +88,8 @@ targeted, not exhaustive.
 - if a page is blocked or the site keeps failing, say so and fall back.
   Don't fight the site.
 
-**Learn the shop.** Add a short "shelf notes" entry to `profile.md`: the URL
+**Learn the shop.** Add a short "shelf notes" entry to the profile
+(`update_profile`, or `profile.md` without the connector): the URL
 patterns for its filters, which categories exist, quirks ("prices exclude
 deposit", "search only matches titles"). The next menu goes faster.
 
@@ -126,9 +127,10 @@ course, adjust the sauce), and respect their choice.
 
 ## 6. Recording the result
 
-In `menu.json` → `wine` (see schema.md): the thesis, then one entry per
-course or wine moment with either `style` (§4), `bottles` (§2/§3: name,
-clean_name, price, url, role: main/cheaper/splurge/detour, reasoning) or
-`own_bottle` (§5). `validate.py` checks price logic and that every course has
-wine once wine has been done. The wine card and the grocery list are built
-from this.
+In the menu document (`menu-format.md`): one `Wine:` line per course or wine
+moment with the main pick (clean name and price, the style, or the user's own
+bottle), and everything else under `## Wines`: the thesis, then per course the
+reasoning, any cheaper, splurge or detour bottle with price, product links,
+serving temperature and when to open. Check that every course has a wine once
+wine has been done, and that a "cheaper" bottle really is cheaper. Put the
+bottles to buy in Groceries.

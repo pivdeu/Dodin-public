@@ -30,24 +30,22 @@ oshibori, tea…
 
 ## Recording a moment
 
-In `menu.json` → `moments` (schema.md):
-- `when`: `before_meal | with_courses | between_courses | after_meal`; for
-  the middle two, `position` "after course N" / "before course N".
-- `guest_visible`: true for what guests consciously experience (aperitif,
-  cleanser, digestif, amuse-bouche, petit fours); false for quiet touches
-  (bread arriving, oshibori). Invisible moments still go in the timeline, not
-  on the guest menu.
+In the menu document (`menu-format.md`):
+- What guests consciously experience (aperitif, cleanser, digestif,
+  amuse-bouche, petit fours) gets its own `## Name — what it is` section, placed
+  where it happens in the meal. It appears on the guest card there.
+- Quiet touches (bread arriving, oshibori) get no section, or they would land
+  on the card. Put them in Timeline and Groceries.
 - If it needs preparation (cocktail, amuse-bouche, sorbet, petit fours): a
-  small, achievable recipe in `recipes`, referenced by title.
-- If it's bought and served (Champagne, tea, bread and butter, a warm towel):
-  `serve` says what to buy and how to serve it (temperature, glass).
-- `is_wine`: true **only** if the moment literally is wine (Champagne, sherry,
+  small, achievable recipe in its section.
+- If it's bought and served (Champagne, tea, a warm towel): say what to buy and
+  how to serve it (temperature, glass).
+- A `Wine:` line **only** if the moment literally is wine (Champagne, sherry,
   port, a sweet wine) or comes with a wine pour. Cognac, armagnac, whisky,
-  calvados, amaro, cocktails and non-alcoholic drinks are not wine, even at
-  the aperitif or digestif moment. Test: would a sommelier pick a bottle from
-  the wine list for it? Wine moments get a pairing like a course.
+  calvados, amaro, cocktails and non-alcoholic drinks are not wine, even at the
+  aperitif or digestif moment. Test: would a sommelier pick a bottle from the
+  wine list for it?
 
-Examples: Champagne aperitif → bought, is_wine. Negroni → recipe, not wine.
-Armagnac digestif → bought, `serve` "small pour, tulip glass, room
-temperature", not wine. Amuse with a glass of white → recipe + is_wine.
-Oshibori → bought, not visible.
+Examples: Champagne aperitif → bought, `Wine:` line. Negroni → recipe, not wine.
+Armagnac digestif → bought, "small pour, tulip glass, room temperature", not
+wine. Amuse with a glass of white → recipe + `Wine:` line. Oshibori → no section.
