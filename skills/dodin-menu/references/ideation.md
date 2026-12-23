@@ -37,6 +37,10 @@ and 4.) Left alone, you return to the same few good
 ideas. Chance is what gets you out, so use it for every new menu, before you have
 a favourite:
 
+A cuisine in a lens is a way of thinking about flavour, not a destination. Take how it
+balances, layers, sours or preserves, and use that on what this cook can get. A menu of its
+famous dishes is a tour, however well cooked, and anyone could have planned it.
+
 1. `python scripts/lenses.py` deals three random lenses, each combining two of: a
    technique, a culture, a structure, a texture, a flavour axis. With each comes a starting
    point per course: what the starter and dessert are made from, and how the main is served.

@@ -177,8 +177,9 @@ main.
 
 **6. Name it for the table.** The idea is your tool; the title is an invitation, and
 they are two different sentences. Read the title alone, on a card, before anyone has
-eaten: does it make a guest want to sit down? It can come from a place, an image, a
-dish, a mood, a habit of the table, as long as it is true of this menu. A title that
+eaten: does it make a guest want to sit down? It can come from an image, a
+dish, a gesture, a mood, a habit of the table, as long as it is true of this menu. A moment in
+a place is a formula: it fits every menu and says nothing about this one. A title that
 names a flavour, a texture or a technique, or tells how the menu develops, is the idea
 showing through: exact in the kitchen, unappetising on a card. Think of five from
 different sources and say them aloud. Two to four words, in the user's language; never

@@ -40,11 +40,15 @@ TECHNIQUES = [
 ]
 
 CULTURES = [
-    "Japanese", "Korean", "Peruvian", "Moroccan", "Turkish", "Georgian",
-    "Basque", "Nordic", "Thai", "Mexican", "Lebanese", "Sichuan",
-    "Vietnamese", "Ethiopian", "Catalan", "Indian coastal", "Filipino",
-    "Cantonese", "Provençal", "Alpine", "Greek", "Sicilian",
-    "Tuscan", "Eastern European",
+    # Spread over the world, so no single corner of it keeps coming up.
+    "Japanese", "Korean", "Sichuan", "Cantonese", "Taiwanese", "Mongolian",
+    "Vietnamese", "Thai", "Burmese", "Filipino", "Javanese", "Malaysian",
+    "South Indian", "Bengali", "Punjabi", "Sri Lankan", "Afghan", "Nepali",
+    "Persian", "Turkish", "Lebanese", "Georgian", "Yemeni", "Uzbek",
+    "Moroccan", "Tunisian", "Egyptian", "Ethiopian", "Senegalese", "Nigerian", "Cape Malay",
+    "Mexican", "Peruvian", "Brazilian", "Colombian", "Argentinian", "Jamaican", "Cajun and Creole",
+    "Nordic", "Baltic", "Polish", "Hungarian", "Alpine", "British", "Flemish", "Surinamese",
+    "Basque", "Portuguese", "Provençal", "Sicilian", "Tuscan", "Greek",
 ]
 
 STRUCTURES = [
@@ -132,7 +136,10 @@ def compose_lenses(count: int = 3, rng: random.Random | None = None) -> list[str
     # A deck, not a die: nothing is dealt twice, so the lenses don't all point the same way.
     decks = {name: rng.sample(values, len(values)) for name, values in DIMENSIONS.items()}
     lenses = []
-    for a, b in rng.sample(pairs, min(count, len(pairs))):
+    chosen = rng.sample(pairs, min(count, len(pairs)))
+    while count <= 6 and sum("cultural_lens" in pair for pair in chosen) > 1:  # one kitchen at most, or it's a choice of trips
+        chosen = rng.sample(pairs, min(count, len(pairs)))
+    for a, b in chosen:
         part_a = _DIM_TEMPLATES[a].format(decks[a].pop())
         part_b = _DIM_TEMPLATES[b].format(decks[b].pop())
         lenses.append(f"{part_a} — {part_b[0].lower()}{part_b[1:]}")
