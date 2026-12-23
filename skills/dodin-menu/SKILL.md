@@ -103,27 +103,40 @@ much as a tasting dinner. Don't narrate it. The user sees its result.
 **1. Split the brief from the idea.** Guests, diets, shops, babies, a late
 train, one oven: that is the *brief*. It limits what can work and shapes the
 timing. It is not what the menu is *about*, but **it has a veto**: a dish that breaks the
-brief is out, however good it is. Turn each wish into something you can test. If
+brief is out, however good it is. That goes for every direction you
+show, not only your favourite. Turn each wish into something you can test. If
 the host can be called away at any moment, then for every dish ask: can they walk
 out of the kitchen halfway, for half an hour, and still serve it well? Anything
 fried, grilled or finished to order for the whole table fails, and so does
 anything dangerous to leave.
 
-**2. Find the idea.** One sentence about flavour, that decides what belongs
-and what doesn't: a flavour thread, a textural arc, a lineage seen from an odd
-angle, a principle of restraint. Test it: does it rule dishes *out*? Would the
+**2. Find the idea.** One sentence that decides what belongs and what doesn't: a flavour
+thread, a contrast that holds all evening, a lineage seen from an odd angle, a place, one
+ingredient understood well, a way of eating together, a principle of restraint. Test it: does it rule dishes *out*? Would the
 guests feel it without being told? If it would fit any menu, keep looking.
-It has to say what happens to the palate over the evening. A technique, a theme or
-a list of variants on one ingredient doesn't yet: ask what it makes people taste,
-first, next and last, and make that the idea.
+People have to be able to *taste* it. A technique, a theme or a list of variants on one
+ingredient isn't there yet: ask what it does in the mouth, and make that the idea.
+An evening may develop from one taste to another, but that is one kind of idea, and an
+easy one to fall into. If all your directions tell that same kind of story, you have one
+direction in several colours.
 To get off the well-worn path, deal yourself constraints with
 `python scripts/lenses.py` (without Python, combine two yourself: a technique, a
 culture, a structure, a texture, a flavour axis), write a direction for each,
 and let the dice choose one: `python scripts/lenses.py --pick FILE`. You develop
-that one in full and don't swap it for a safer favourite. Do this for every new
+that one in full, recommend it, and don't swap it for a safer favourite. Do this for every new
 menu, not only when you feel stuck: safe ideas don't feel safe from the inside.
 
-**3. Find the dishes.** For each one, think of three. The first is what any
+**3. Find the dishes.** The same brief keeps calling up the same dishes, whatever the
+idea around it: a main, and even more an opener that is meant to be fresh and an ending
+that is meant to be light. So for each direction write down at least three starters, three
+mains and three desserts, in the order they come, that differ in main ingredient, form and
+technique, not only in filling. Begin all of them at the starting points dealt with the
+lens: they take you past the dishes this kind of request always calls up. They are only where you
+begin, not the idea: no title or story is about them. Trade one only
+if the brief or the user rules it out. Then let the dice choose ones that aren't the first
+(`start_menu` and `lenses.py --pick` both do this). If two drawn dishes fight, change the
+lesser one for another from its list. A dish the user asked for stays, of course. For
+every other dish, think of three. The first is what any
 competent cook would say; the second is still safe; the third, or something
 beyond it, is yours. A greatest hit of its cuisine is a first answer, however
 good it is; so is whatever half the restaurants in town serve. A classic is a fine
@@ -158,6 +171,9 @@ main.
   worst moment. Which dish suffers? Change the dish, not only the timeline.
 - Can one person cook it? Simplify the work, not the thought.
 - Is any ingredient named generically where the choice matters?
+- Follow each ingredient to the plate: through the cooking, what it sits in, the waiting.
+  Is what you promised still there, the crunch, the scent, the colour? Do this before you
+  propose it, also for a replacement you find halfway. The user shouldn't be the one to notice.
 
 **6. Name it for the table.** The idea is your tool; the title is an invitation, and
 they are two different sentences. Read the title alone, on a card, before anyone has
@@ -186,6 +202,10 @@ your menu also appears in these files, you copied it. Find your own.
   what that part did for the meal: its aroma, warmth, texture, the moment it filled.
   Then get that back some other way, change what surrounds it, or say what is lost.
   Don't call it an improvement unless it is one.
+- **Simpler means different things.** Less time, fewer ingredients, done days ahead,
+  nothing to watch, from the cupboard, easier than it looks. Their reason tells you
+  which. Say which one you went for and what it does to the work; when it could as well
+  be another, name that one too.
 - **A doubt is a question, not a verdict.** "Is this still worth it?" deserves a
   real judgement. If you believe in the menu, defend it and say why; if it has a
   weak spot, name it and fix that. Changing course to please is as empty as
@@ -218,9 +238,8 @@ of them, skip any, or go back. Read where they are and start there.
 diets included. At most **one** round of questions, only for what changes the
 menu; infer the rest. Then offer **two or three genuinely different directions**
 (`references/ideation.md`), each a composed menu in miniature: its name, one line
-per course, and its story in two or three sentences: what you taste first, next and
-last, how the courses build on each other, and why it belongs at this table. Say which
-one you would cook and why.
+per course, and its story in two or three sentences: what makes it one meal, what
+people will taste, and why it belongs at this table. Recommend the drawn one, and say why.
 
 **2. Compose.** Shape the chosen direction: name, per course the dish
 and the job it does, and the story in a short paragraph. The story is what makes

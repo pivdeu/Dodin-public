@@ -19,7 +19,7 @@ Distilled from `prompts/plan_discovery.py`, `propose_directions.py`,
 
 Offer two or three directions that are **genuinely different territories**,
 not three versions of one idea, and not three famous dishes with sides. Each has
-a name that invites (`SKILL.md`, step 6), an idea about flavour in one sentence for
+a name that invites (`SKILL.md`, step 6), an idea people can taste, in one sentence for
 yourself, one line per course, and why it fits this table. At least one comes out of a lens (below). If two directions
 could swap names, or an idea is only a way of serving ("everything at room
 temperature"), it isn't a direction yet.
@@ -33,22 +33,26 @@ temperature"), it isn't a direction yet.
   user's dishes set the lineage.
 
 **Lenses and dice, every time.** (With the Dodin connector, `start_menu` does steps 1
-and 3.) Left alone, you return to the same few good
+and 4.) Left alone, you return to the same few good
 ideas. Chance is what gets you out, so use it for every new menu, before you have
 a favourite:
 
 1. `python scripts/lenses.py` deals three random lenses, each combining two of: a
-   technique, a culture, a structure, a texture, a flavour axis.
-2. Privately write one direction per lens, letting it reshape the whole menu, plus
-   one or two of your own.
-3. Put them in a file as `[{"label": …, "concept": …, "lens": … or null}]` and run
-   `python scripts/lenses.py --pick FILE`. It draws one, from the lens-driven ones.
+   technique, a culture, a structure, a texture, a flavour axis. With each comes a starting
+   point per course: what the starter and dessert are made from, and how the main is served.
+2. Privately write one direction per lens, letting it reshape the whole menu. Add one
+   without a lens only when the user's own words or past dinners give it to you. What you
+   come up with unprompted feels fresh, and is the same every time.
+3. Give each at least three starters, mains and desserts, in the order you thought of them (`SKILL.md`, step 3).
+4. Put them in a file as `[{"label": …, "concept": …, "lens": … or null, "starters": […], "mains": […], "desserts": […]}]` and
+   run `python scripts/lenses.py --pick FILE`. It draws one, from the lens-driven ones, and
+   dishes for each: never your first thought.
 
 The drawn direction is one of those you show, worked out with as much care as the
 others; if the user wants a finished menu straight away, it *is* the menu. Set it
 aside only if it breaks something the user asked, and then draw again. The lens is
-scaffolding: let its logic show in the food, and don't mention lenses or dice. You
-may still recommend another direction. If a lens contradicts the user, take its
+scaffolding: let its logic show in the food, and don't mention lenses or dice. Recommend it.
+If you can't do that honestly, it isn't good enough yet: improve it. If a lens contradicts the user, take its
 spirit; the user wins.
 
 ## Searching for inspiration

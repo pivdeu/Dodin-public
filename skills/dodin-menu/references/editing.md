@@ -29,10 +29,10 @@ saving: `save_menu` replaces the whole text, so send all of it. After an edit,
 check that everything that was there still is.
 
 **What did it do?** A part that is swapped, bought or dropped had a job. Before you
-edit, name it: what it brought to the course (aroma, warmth, crunch, acid,
+edit, name it: what it did for the idea of the menu, what it brought to the course (aroma, warmth, crunch, acid,
 bitterness), to the courses around it, and to the evening (a smell from the
 kitchen, a pause, something to share). Then look at the replacement as it really
-is, at the moment it is served:
+is at the moment it is served, after the cooking, the waiting and what it sat in:
 
 - it still does the job: change it and say so in a line;
 - it does part of it: get the rest back somewhere else, with something small that

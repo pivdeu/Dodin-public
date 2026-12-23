@@ -32,7 +32,11 @@ OCCASION_WORDS = set("""lunch dinner diner supper brunch menu borrel party feest
 kerst christmas buffet etentje""".split())
 STOP = set("""g kg ml cl l tsp tbsp cup cups oz lb large small medium fresh unsalted salted cold cubed trimmed for or of
 and the to finish a an about whole half removed roe dried dark light hand dived picked white yolk zest leaf juice
-peeled sliced chopped finely extra water ice""".split())
+peeled sliced chopped finely extra water ice
+kokend koud ijskoud lauw heet warm vers verse grote kleine fijn fijne grof tot van voor het een""".split())
+# Dutch glues words together: what is done to an ingredient, or taken from it, is not another ingredient.
+PART = re.compile(r"(?<=\w{4})(sap|rasp|schil)$")
+EGG = {"eiwit", "eidoier", "eigel"}
 
 
 def words(text: str) -> set[str]:
@@ -47,7 +51,22 @@ def key_words(text: str) -> set[str]:
             return w[:-2]
         return w[:-1] if w.endswith("s") and not w.endswith("ss") and len(w) > 3 else w
     found = re.findall(r"[a-zà-ÿ]{3,}", re.sub(r"\(.*?\)", " ", text.lower()))
-    return {singular(w) for w in found} - STOP
+    return {stem(singular(w)) for w in found if w not in STOP and singular(w) not in STOP}
+
+
+def stem(word: str) -> str:
+    """One form for singular and plural, in Dutch too: walnoot and walnoten, citroensap and citroenen."""
+    word = PART.sub("", word)
+    while word.endswith("en") and len(word) > 5:
+        word = word[:-2]
+    word = re.sub(r"(.)\1", r"\1", word)
+    word = word[:-1] + {"z": "s", "v": "f"}.get(word[-1], word[-1])
+    return "eier" if word in EGG else word
+
+
+def on_the_list(item: set[str], bag: set[str]) -> bool:
+    """Also when one of the two is more precise: suiker and kristalsuiker."""
+    return any(a == b or min(len(a), len(b)) >= 5 and (a.endswith(b) or b.endswith(a)) for a in item for b in bag)
 
 
 def ingredients(lines: list[str]) -> list[str]:
@@ -139,8 +158,11 @@ def check(menu: Menu) -> tuple[list[str], list[str]]:
     groceries = [b for s in menu.of("groceries") for b in s.bullets()]
     if groceries:
         bag = set().union(*map(key_words, groceries))
+        made = [(title, key_words(title)) for title in {t for _, t in needed}]
         for item, title in needed:
-            if key_words(item) and not key_words(item) & bag:
+            keys = key_words(item)
+            homemade = any(t != title and words_ and words_ <= keys for t, words_ in made)
+            if keys and not homemade and not on_the_list(keys, bag):
                 errors.append(f"groceries are missing: {item} ({title})")
         heads = [" ".join(sorted(key_words(g))) for g in groceries]
         for h in sorted({h for h in heads if h and heads.count(h) > 1}):
