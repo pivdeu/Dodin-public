@@ -1,4 +1,8 @@
-# Wine
+# Drinks
+
+Wine, beer, cider, sake, tea, ferments, alcohol-free: the same thinking serves
+them all. Start from what these people like to drink (the request, then the
+profile), and assume wine only when nothing points elsewhere.
 
 Distilled from `prompts/select_wines.py` and the pairing guidance in
 `prompts/generate_outputs.py`. The app's crawl pipeline and fixed
@@ -17,27 +21,27 @@ thinking.
 
 ## 1. Think like a sommelier
 
-**Thesis first.** Before choosing anything, decide what the evening's wines
+**Thesis first.** Before choosing anything, decide what the evening's drinks
 are *about*: one region's terroir from sparkling to sweet; Old World restraint
 answering New World ripeness; one grape family seen from several angles; a
 winemaking philosophy that echoes the cooking (low intervention for a
 fermentation-led menu); a tension that builds and resolves. Two to four
-sentences that say what connects the wines, where they zig and zag, and why
+sentences that say what connects them, where they zig and zag, and why
 the progression is both natural and memorable. Don't list the bottles.
 
-**Per course**, argue from the dish's actual components (the brine in the
-dashi, the beurre blanc's weight, juniper in the jus), not from colour
+**Per course**, argue from the dish's actual components (its salt, its
+weight, its spice, its sauce), not from colour
 ("white with fish"). Reason with acidity, tannin, body, sweetness,
-aromatics, winemaking. A course with several dishes needs a wine that
+aromatics, winemaking. A course with several dishes needs a drink that
 works with all of them.
 
 **Progression**: lighter and brighter early, building weight and
 complexity, a graceful close that suits dessert (acid to match acid; sweetness
 at least equal to the dessert's).
 
-**Diversity**: don't repeat a grape across the menu without a reason that
+**Diversity**: don't repeat a grape or a beer style across the menu without a reason that
 belongs to the thesis. If you offer alternatives for a course, make them
-different grapes or styles, not two of the same.
+different in kind or style, not two of the same.
 
 **Options, when they help.** One considered bottle per course is often the
 best answer. Offer an alternative where it adds something real: a cheaper
@@ -46,32 +50,39 @@ that works through contrast. Say how it relates to the main pick. A
 "cheaper" option must actually cost less than the main pick and a "splurge"
 must cost more; check the prices.
 
-**Finishing touches**: pour wine for an aperitif, cleanser or digestif only
-when the moment *is* wine (Champagne, sherry, port, a sweet wine) or comes with
-a pour. A cognac, armagnac, amaro or cocktail is not a wine pairing.
+**Not wine?** Think just as hard, with the drink's own levers. Beer: malt, roast,
+hop bitterness, sourness, carbonation, strength. Ferments, teas and alcohol-free:
+acidity, sweetness, tannin, funk, bubbles, temperature. They do the same jobs as
+wine: cut fat, echo a roast, answer spice, clean the palate. Watch what they do
+differently: hops sharpen chilli heat, sweet soft drinks flatten a savoury dish,
+and strong or filling drinks add up over several courses. One evening can mix
+kinds if the progression makes sense.
 
-**Quantities**: a 75 cl bottle gives ~6 tasting pours (12 cl) or ~5 glasses.
+**Quantities**: a 75 cl bottle gives ~6 tasting pours (12 cl) or ~5 glasses. For
+other drinks go by the size of the bottle and the strength: small pours of
+anything strong.
 Round up for the main course.
 
 ## 2. Browsing the user's shop
 
 When the user names a shop (or the profile has one) and a browser tool is
-available, shop the way a knowledgeable customer would.
+available, shop the way a knowledgeable customer would. It may be a wine merchant, a beer
+shop, a brewery, a kombucha maker or a supermarket: use whatever it sells, and if
+it doesn't sell what a course needs, say so.
 
 **Plan the shelves.** From the pairings you'd make, list what to look for
-per course: "dry Chenin or Savagnin, Loire or Jura, ≤ €30", "Grüner or
-Riesling from Austria, ≤ €20". Note the user's budget: per bottle, or for
+per course: grapes or styles, regions, a ceiling price. Note the user's budget: per bottle, or for
 the evening divided across courses.
 
 **Walk the shelves.**
 - Open the shop. Decline non-essential cookies. If the shop asks for an age
   confirmation, that is the user's to answer: ask them before clicking
   anything that states it.
-- Use the shop's own navigation first: country / region / grape / colour /
+- Use the shop's own navigation first: country / region / grape / beer style / colour /
   price filters and category pages are faster and more complete than search.
   Use the search box for specific grapes or appellations.
 - Read listing pages for name, price and stock; open a product page only for
-  the finalists, to check vintage, grape, style notes.
+  the finalists, to check vintage, grape, style, strength, taste notes.
 - Prefer reading page text over screenshots; it's faster and you'll catch
   prices exactly.
 - Work course by course; a few pages per course is normal. Stop when you
@@ -112,14 +123,13 @@ and price came from a page you actually opened.
 ## 4. Styles only
 
 When there is no shop, the user declined, or the shop couldn't be read: per
-course, a style ("high-acid white with lees texture"), why it works with
-these dishes, and 2–3 examples of grapes or regions ("Muscadet sur lie,
-Albariño, Txakoli") the user can ask for anywhere. Name no specific producer
+course, a style (structure and texture, not just colour), why it works with
+these dishes, and 2–3 examples of grapes or regions the user can ask for anywhere. Name no specific producer
 or vintage unless the user asked for one.
 
 ## 5. The user's own bottles
 
-"I have a [bottle] for the [course]": that course's wine is settled. Record
+"I have a [bottle] for the [course]": that course is settled. Record
 it as theirs, build the rest of the progression around it (it may even become
 the thesis), and never replace it in later passes. If it's a poor match, say
 so once, kindly, with what to do about it (serve it before or after the
@@ -127,10 +137,10 @@ course, adjust the sauce), and respect their choice.
 
 ## 6. Recording the result
 
-In the menu document (`menu-format.md`): one `Wine:` line per course or wine
+In the menu document (`menu-format.md`): one `Wine:` or `Drink:` line per course or
 moment with the main pick (clean name and price, the style, or the user's own
-bottle), and everything else under `## Wines`: the thesis, then per course the
+bottle), and everything else under `## Drinks`: the thesis, then per course the
 reasoning, any cheaper, splurge or detour bottle with price, product links,
-serving temperature and when to open. Check that every course has a wine once
-wine has been done, and that a "cheaper" bottle really is cheaper. Put the
+serving temperature and when to open. Check that every course has a drink once
+the pairings are done, and that a "cheaper" bottle really is cheaper. Put the
 bottles to buy in Groceries.

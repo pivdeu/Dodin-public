@@ -13,18 +13,34 @@ you made; the user may have changed it elsewhere.
 | A word, a typo, a sentence | that text | the same name elsewhere |
 | Add/remove a grocery item | Groceries | nothing else |
 | Tweak a recipe | that recipe | Groceries, Timeline if timing changed |
-| Swap a dish | course heading + recipe | everything that mentions it, wine for that course |
-| Add a moment ("add an armagnac at the end") | **add** a section in its place | Timeline, Groceries, `Wine:` line only if it is wine |
+| Swap a dish | course heading + recipe | *What did it do?* below; everything that mentions it, the drink for that course |
+| Buy, skip or simplify something they were going to make | that recipe | *What did it do?* below; Timeline, Groceries, the story |
+| Add a moment ("add something at the end") | **add** a section in its place | Timeline, Groceries, `Wine:` or `Drink:` line if something is poured |
 | Remove a course or moment | remove it | everything that mentions it |
-| Reorder / rename courses | headings and numbers | Wines, Timeline |
-| A bottle they own for one course | that course's `Wine:` line | Wines (mark it theirs), Groceries wine line |
-| Different shop or budget | re-pick bottles for affected courses | Wines, Groceries wine line, `shop` |
+| Reorder / rename courses | headings and numbers | Drinks, Timeline |
+| A bottle they own for one course | that course's `Wine:` or `Drink:` line | Drinks (mark it theirs), Groceries |
+| Different shop or budget | re-pick bottles for affected courses | Drinks, Groceries, `shop` |
 | New direction | back to design | everything |
 
 **Add means add.** The common failure is answering "add a palate cleanser"
 by rewriting the list with only the palate cleanser in it. The same goes for
 saving: `save_menu` replaces the whole text, so send all of it. After an edit,
 check that everything that was there still is.
+
+**What did it do?** A part that is swapped, bought or dropped had a job. Before you
+edit, name it: what it brought to the course (aroma, warmth, crunch, acid,
+bitterness), to the courses around it, and to the evening (a smell from the
+kitchen, a pause, something to share). Then look at the replacement as it really
+is, at the moment it is served:
+
+- it still does the job: change it and say so in a line;
+- it does part of it: get the rest back somewhere else, with something small that
+  suits the replacement, or serve the replacement the way *it* is best. Don't make it
+  imitate what it replaced;
+- it can't: say what is lost and what you would do instead. The user decides.
+
+Then read the story and the reasons per course again. A sentence about something
+that no longer happens is a mistake, not a detail.
 
 **Keep the user's choices.** Their own bottles, dishes they brought, and
 things they explicitly asked for survive every regeneration.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and query a wine shop's catalog.
+"""Build and query the catalog of a drinks shop: wine, beer, cider, spirits, alcohol-free.
 
 Stands in for the app's crawl pipeline (services/wine_shop.py run_crawl_pipeline:
 Firecrawl /map -> meta-tag scrape -> Haiku wine filter -> DB) and the Haiku
@@ -7,12 +7,12 @@ shortlist flight (services/claude.py shortlist_wines). Standard library only.
 
   build URL --out DIR [--max-pages 3000] [--workers 12]
       Discover product pages from the shop's sitemap(s), fetch each, keep pages
-      with product meta tags / schema.org Product, drop obvious non-wines,
+      with product meta tags / schema.org Product, drop what you can't drink (glasses, gift cards, tastings),
       write DIR/catalog.jsonl and DIR/status.json (ready | busy | error).
 
   search DIR --terms "chenin,vouvray" [--min-price N] [--max-price N] [--limit 25]
-      Print matching wines: id, price, title, start of description.
-      A wine matches if any term appears in title or description.
+      Print matching drinks: id, price, title, start of description.
+      A drink matches if any term appears in title or description.
 
   show DIR ID [ID ...]
       Print the full catalog entries.
@@ -39,7 +39,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-UA = "Mozilla/5.0 (compatible; wine-catalog/1.0)"
+UA = "Mozilla/5.0 (compatible; drinks-catalog/1.0)"
 META_RE = re.compile(r"<meta\s+[^>]*>", re.I)
 ATTR_RE = re.compile(r'([\w:-]+)\s*=\s*("([^"]*)"|\'([^\']*)\')')
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S | re.I)
@@ -50,10 +50,9 @@ NON_PRODUCT_PATH = re.compile(
     r"/(blog|news|nieuws|actu|journal|magazine|recipes?|recepten|about|over-ons|contact|faq|cart|checkout|account|"
     r"login|search|tag|tags|category|categories|collections?/?$|pages?/|policies|terms|privacy|klantenservice)",
     re.I)
-NON_WINE = re.compile(
+NOT_A_DRINK = re.compile(
     r"\b(glas|glass|glasses|glazen|decanter|karaf|corkscrew|kurkentrekker|opener|gift ?card|cadeaukaart|cadeaubon|"
-    r"voucher|tasting|proeverij|workshop|cursus|course|gin|vodka|rum|whisk(?:e)?y|tequila|mezcal|cognac|armagnac|"
-    r"calvados|grappa|liqueur|likeur|beer|bier|cider|olive oil|olijfolie|chocolate|chocolade|book|boek|"
+    r"voucher|tasting|proeverij|workshop|cursus|course|olive oil|olijfolie|chocolate|chocolade|book|boek|"
     r"koeler|cooler|bag|tas|box only|abonnement|subscription)\b", re.I)
 
 
@@ -88,13 +87,13 @@ def sitemap_urls(base: str, limit: int) -> list[str]:
         locs = [html_lib.unescape(u) for u in LOC_RE.findall(xml)]
         if "<sitemapindex" in xml.lower():
             # product sitemaps first
-            locs.sort(key=lambda u: 0 if re.search(r"product|wijn|wine|vin", u, re.I) else 1)
+            locs.sort(key=lambda u: 0 if re.search(r"product|wijn|wine|vin|bier|beer|drank|drink", u, re.I) else 1)
             queue = locs + queue
         else:
             pages += locs
     pages = [u for u in dict.fromkeys(pages) if not NON_PRODUCT_PATH.search(urllib.parse.urlsplit(u).path)]
     # Prefer product-looking URLs.
-    pages.sort(key=lambda u: 0 if re.search(r"/products?/|/wijn|/wine|/vin|/p/", u, re.I) else 1)
+    pages.sort(key=lambda u: 0 if re.search(r"/products?/|/wijn|/wine|/vin|/bier|/beer|/drank|/drink|/p/", u, re.I) else 1)
     return pages[:limit]
 
 
@@ -182,16 +181,16 @@ def cmd_build(args) -> int:
                 products.append(p)
             if done % 200 == 0:
                 set_status("busy", f"{done}/{len(urls)} pages, {len(products)} products")
-    wines = [p for p in products if not NON_WINE.search(p["title"])]
-    if not wines:
-        set_status("error", "no wines found")
-        print("ERROR: no wine products found.", file=sys.stderr)
+    drinks = [p for p in products if not NOT_A_DRINK.search(p["title"])]
+    if not drinks:
+        set_status("error", "no drinks found")
+        print("ERROR: no drinks found.", file=sys.stderr)
         return 1
     with (out / "catalog.jsonl").open("w", encoding="utf-8") as f:
-        for w in wines:
+        for w in drinks:
             f.write(json.dumps(w, ensure_ascii=False) + "\n")
-    set_status("ready", f"{len(wines)} wines")
-    print(f"ready: {len(wines)} wines ({len(products) - len(wines)} non-wine products dropped) -> {out/'catalog.jsonl'}")
+    set_status("ready", f"{len(drinks)} drinks")
+    print(f"ready: {len(drinks)} drinks ({len(products) - len(drinks)} other products dropped) -> {out/'catalog.jsonl'}")
     return 0
 
 

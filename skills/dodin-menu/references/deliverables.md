@@ -24,12 +24,12 @@ need the host pack; a wedding may want the card in three languages.
 What the guests see. One page that prints cleanly on A4/A5 (`@page` CSS, no
 UI chrome in print).
 - Course names and the dishes, in order; guest-visible moments in their
-  place if the user wants them; the wine per course (the main bottle's clean
+  place if the user wants them; the drink per course (the main bottle's clean
   name, the user's own bottle, or the style if no bottles).
 - No recipe detail, no prices, no season or month.
 - **House style** unless the user asks for something else: centred,
   generous whitespace, a quiet serif (Cormorant Garamond / Georgia) at modest
-  sizes, warm near-black text (#1A1410), wine lines smaller and grey-brown
+  sizes, warm near-black text (#1A1410), drink lines smaller and grey-brown
   (#6B6560), title optional. Restraint on the card as on the plate.
 - The user may ask for any style ("bistro chalkboard", "risograph",
   "match my invitation"). Do it; keep it legible and printable.
@@ -42,27 +42,27 @@ source it was adapted from. Easy to read on a phone propped on the counter:
 large type, one recipe per screen or print page.
 
 ### 3. Host pack: timeline + grocery list
-- **Description** (optional, 2–3 paragraphs): the idea of the evening, the
-  arc, why it belongs now. Warm and confident, no sales words. Useful for an
-  invitation; skip it if the user doesn't want it.
+- **The story** (`## About`, one or two short paragraphs): the idea, how the
+  meal moves from first bite to last, why it belongs at this table. Like a chef
+  introducing the evening to friends: warm, confident, concrete. Every sentence
+  names something you can taste or a reason; cut the ones that only decorate.
 - **Timeline** in blocks: "2 days before", "The day before", "Morning of",
   "2–3 hours before", "1 hour before", "30 minutes before", "During service".
   Make-ahead first; where seasoning goes in and the final sealing touch;
   coordination (oven temperatures, hob space, fridge space, what rests while
   what cooks); critical timings; plating. Weave in every moment, including
-  invisible ones (chill the Champagne, warm the bread, set out the
+  invisible ones (chill what is poured cold, warm the bread, set out the
   glasses). Where a recipe offers a shortcut, note the time it saves.
 - **Grocery list**: every ingredient from every recipe, merged (olive oil
   once, total quantity), named as shops in the user's region label it,
-  alternatives in parentheses ("200 g chanterelles (or cremini + dried
-  porcini)"), grouped the way the user shops. Items from moments (tea,
-  bread, butter). Wine with quantities (bottles from the shop with links, or
+  alternatives in parentheses ("200 g <first choice> (or <alternative>)"), grouped the way the user shops. Items from moments (tea,
+  bread, butter). Drinks with quantities (bottles from the shop with links, or
   styles). Interactive tick-boxes are welcome.
 
 Check the grocery list against the recipes before you present it: every
 ingredient of every recipe appears, quantities add up, nothing is listed twice.
 
-### 4. Wine card (when there is wine)
+### 4. Drinks card (when there are pairings)
 The thesis, then per course the bottle(s) with price and link (or the style
 and examples), the reasoning, serving temperature and when to open or decant.
 Mark the user's own bottles as theirs.

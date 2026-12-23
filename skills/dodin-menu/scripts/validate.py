@@ -17,14 +17,19 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from menu_doc import BULLET, STEP, Menu, read  # noqa: E402
+from menu_doc import BULLET, STEP, WINE, Menu, read  # noqa: E402
 
 STATUSES = ("idea", "planning", "ready", "served")
+# Ingredients that only happen to carry a season in their name.
+SEASON_IN_A_NAME = re.compile(r"\b(?:spring (?:onions?|greens?|rolls?|garlic|lamb|water)|(?:summer|winter) (?:squash|savou?ry|truffles?|purslane|melons?)|"
+                              r"oignons? de printemps|truffes? d['’](?:été|automne|hiver))\b", re.I)
 SEASON_WORDS = set("""spring summer autumn fall winter lente zomer herfst voorjaar najaar printemps été automne
 hiver frühling sommer herbst primavera autunno inverno verano otoño invierno
 january february march april may june july august september october november december
 januari februari maart mei juni juli augustus oktober
 janvier février mars avril juin juillet août septembre octobre novembre décembre""".split())
+OCCASION_WORDS = set("""lunch dinner diner supper brunch menu borrel party feest feestje birthday verjaardag baby babies baby's
+kerst christmas buffet etentje""".split())
 STOP = set("""g kg ml cl l tsp tbsp cup cups oz lb large small medium fresh unsalted salted cold cubed trimmed for or of
 and the to finish a an about whole half removed roe dried dark light hand dived picked white yolk zest leaf juice
 peeled sliced chopped finely extra water ice""".split())
@@ -104,12 +109,26 @@ def check(menu: Menu) -> tuple[list[str], list[str]]:
     labels = [("the title", menu.title), ("the tagline", menu.tagline)]
     labels += [(f"'{s.name}'", f"{s.name} {s.dishes}") for s in courses + moments]
     for label, text in labels:
-        hit = words(text) & SEASON_WORDS
+        hit = words(SEASON_IN_A_NAME.sub(" ", text)) & SEASON_WORDS
         if hit:
             errors.append(f"{label} names the season or month ({', '.join(sorted(hit))}): it's a constraint, not a theme")
 
+    # What makes it a menu rather than a list: a name, an idea, a reason per course.
+    if courses and (len(courses) > 1 or meta.get("guests") or finished and menu.of("timeline")):
+        if not menu.tagline:
+            (warnings if status == "served" else errors).append("no idea: write it as a '> ' line under the title, one sentence about flavour")
+        if hit := words(menu.title) & OCCASION_WORDS:
+            warnings.append(f"the title names the occasion ({', '.join(sorted(hit))}): name the idea instead")
+        for c in courses if status != "idea" else []:
+            before = c.recipes()[0] if c.recipes() else ("", [])
+            prose = [x for x in before[1] if x.strip() and not WINE.match(x) and not BULLET.match(x) and not STEP.match(x)]
+            if before[0] or not prose:
+                warnings.append(f"course '{c.name}' doesn't say why it is there, under its heading")
+        if status != "idea" and not any(s.name.lower() == "about" for s in menu.sections):
+            warnings.append("no '## About': the story of the menu")
+
     if any(c.wine for c in courses):
-        warnings += [f"course '{c.name}' has no Wine: line, others do" for c in courses if not c.wine]
+        warnings += [f"course '{c.name}' has no Wine: or Drink: line, others do" for c in courses if not c.wine]
 
     timeline = menu.of("timeline")
     if timeline:

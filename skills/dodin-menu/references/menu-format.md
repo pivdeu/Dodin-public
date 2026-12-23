@@ -1,6 +1,6 @@
 # The menu document
 
-One markdown document per menu holds everything: courses, recipes, wine,
+One markdown document per menu holds everything: courses, recipes, drinks,
 timeline, groceries. It is the only record. The Dodin connector stores exactly
 this text, and its menu page, guest card and grocery list are read from it.
 Without the connector the same document lives in `menus/<slug>.md`.
@@ -11,82 +11,87 @@ matters, because the page is built from it.
 
 ```markdown
 ---
-title: Salt, Smoke, Honey
+title: <name of the menu>
 date: 2026-11-21
-guests: [Jansens, Mia]
+guests: [<name>, <name>]
 count: 6
 status: planning
-shop: Vinotheek
+shop: <where the drinks come from>
 ---
-# Salt, Smoke, Honey
-> Every course finishes on something preserved: brine, smoke or fermented honey.
+# <name of the menu>
+> <the idea, in one sentence about flavour>
 
-## Aperitif — Grower Champagne
-Wine: Extra brut blanc de blancs (€38)
+## <Moment> — <what it is>
+Wine: <wine> (€<price>)
 
-Well chilled, in white-wine glasses.
+<how to serve it>
 
-## 1. Coquille — Raw scallop, kohlrabi kimchi, brown-butter dashi
-Wine: Muscadet sur lie, Domaine de l'Ecu Granite (€19.50)
+## 1. <Course> — <the dishes, as guests read them>
+Drink: <what is poured, if it isn't wine> (€<price>)
 
-Opens cold and acidic, so the palate is awake before the richer courses.
+<why this course is here: what it sets up or resolves>
 
-### Raw scallop, kohlrabi kimchi, brown-butter dashi
-Serves 6 · 40 min + 20 min · kimchi and dashi the day before
-Adapted from [Scallop crudo](https://…)
+### <Dish>
+Serves 6 · <work> min + <cooking> min · <what can be made ahead>
+Adapted from [<title of the source>](<link>)
 
-- 6 hand-dived scallops
-- 1 kohlrabi
-- 60 g unsalted butter
+- <quantity> <ingredient>
+- <quantity> <ingredient>
 
-1. The day before, julienne the kohlrabi…
-2. …
+1. <step>
+2. <step>
 
-> Keep the dashi below a simmer: boiled katsuobushi turns bitter.
+> <the move that makes this dish>
 
-## Wines
-The thesis in 2–4 sentences. Per course: why this wine, alternatives, serving
-temperature, when to open, product links. Mark the user's own bottles here.
+## About
+<the story of the menu, for the host: the idea, the arc, why it belongs here>
+
+## Drinks
+<the thesis in 2–4 sentences; per course: why this one, alternatives, serving
+temperature, when to open, product links; the user's own bottles marked>
 
 ## Timeline
 ### The day before
-- Make the kimchi and the dashi.
+- <task>
 ### During service
-- Warm the bread; slice the scallops; pour the dashi at the table.
+- <task>
 
 ## Groceries
-### Fishmonger
-- [ ] 6 hand-dived scallops
-### Greengrocer
-- [ ] 1 kohlrabi
+### <Shop or shelf>
+- [ ] <quantity> <ingredient>
 
 ## Notes
-The brief and constraints, the direction chosen, decisions worth remembering.
-After the dinner: what worked, what guests said.
+<the brief and constraints, the direction chosen, decisions worth remembering;
+after the dinner: what worked, what guests said>
 ```
 
 **One recipe to keep** is a menu with a single course: the dish as the title,
 `count` for the servings, `status: served` if they have made it and otherwise
-`idea`, `## 1. Dessert — Lemon tart` (or whatever course it
-is), and the recipe under its own `### Lemon tart` heading. Leave out the rest: no tagline, wine, timeline or
+`idea`, `## 1. <Course> — <Dish>`, and the recipe under its own
+`### <Dish>` heading. Leave out the rest: no tagline, drinks, timeline or
 groceries unless the user wants them.
 
 ## What the shape means
 
+- **`title` and the `>` line under it** are the menu's name and its idea, about
+  flavour. Not the occasion, the guests or how it is served; that is for `Notes`.
+- **The first lines of a course** say why it is there, before its recipes.
 - **Front matter.** `title`; `date` as `2026-11-21` (leave it out if unknown);
   `guests` are names, for finding "the Jansens" later; `count` is everyone
   at the table, the host included; `status` is `idea`, `planning`, `ready` or
-  `served`; `shop` is the wine shop. Only write what you know.
+  `served`; `shop` is where the drinks come from. Only write what you know.
 - **`## 1. Name — dishes`** is a course. Name and dishes go on the guest card
   as written.
-- **`Wine:`** on its own line, one per course, is the wine on the card. Prices
-  are left off the card. Put reasoning and alternatives under `## Wines`.
+- **`Wine:`**, or **`Drink:`** for anything else, on its own line, one per course,
+  is what the card says is poured. If there is a second choice, such as an
+  alcohol-free one, put both on that line. Prices
+  are left off the card. Only what is poured: guests read this line. Put reasoning and alternatives under `## Drinks`.
 - **Any other `##` section** goes on the guest card as a moment between the
   courses, in document order: an aperitif, a palate cleanser, a digestif. So a
   touch guests shouldn't read about (bread arriving, warm towels) goes in
   Timeline and Groceries, not in a section of its own.
-- **Never on the card:** `Wines`, `Timeline`, `Groceries`, `Notes`, `About`.
-  Keep those five headings in English whatever the language of the menu, or
+- **Never on the card:** `Drinks` (or `Wines`), `Timeline`, `Groceries`, `Notes`, `About`.
+  Keep those headings in English whatever the language of the menu, or
   they end up on the card. (`Tijdlijn` and `Boodschappen` also work.)
 - **`### Dish`** inside a course starts a recipe: servings and times, the
   source if you really used one, ingredients as `-` lines, numbered steps, and

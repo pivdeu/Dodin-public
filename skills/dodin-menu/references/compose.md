@@ -1,7 +1,8 @@
 # Composing the menu
 
-Ported from `prompts/compose_menu.py`. Two jobs: **adapt** each recipe into a
-new dish that serves the menu, and **compose** the dishes into a menu.
+The composing itself (idea, dishes, arc, critique, name) is in `SKILL.md`, and
+comes first. This file turns that design into recipes worth cooking. If the
+design has no idea sentence or no name yet, go back and finish it.
 
 Inputs: the fetched sources (`sources/*.json`), guest count, user notes and
 constraints, the approved draft and selected directions, locale (language,
@@ -12,15 +13,16 @@ measurement system, region, month, hemisphere).
 - Write everything in the user's language, in their measurement system
   (g/kg/ml/L/°C for metric; oz/lb/cups/tsp/tbsp/°F for imperial). Sources may
   be in any language.
-- **Regional availability**: substitute an ingredient that is rare or very
-  expensive in the user's region. The question is not "does it taste similar?"
+- **Availability** (see *Place and season* in `SKILL.md`):
+  for an ingredient that is hard to find where the user lives, say where to get it;
+  substitute it if it is rare or very expensive there. The question is not "does it taste similar?"
   but "does it perform the same structural role?" When substituting an acid,
   use the one native to the dish's lineage. Mention the substitution naturally
-  in the instructions ("Gruyère, which stands in for the traditional Fontina").
+  in the instructions (what stands in for what).
   Don't substitute what is available everywhere.
-- **Season**: if a key ingredient is out of season (white asparagus in
-  December), quietly substitute something in season with the same structural
-  role. Don't mention the season or month in titles, descriptions or the
+- **Season**: if a key ingredient can't be had now, or is poor now, substitute
+  something with the same structural role. Imported is no reason to drop it; something else
+  tasting better in that role is. Don't mention the season or month in titles, descriptions or the
   signature move.
 
 ## Step 1 — Analyse each recipe (internally)
@@ -30,10 +32,8 @@ weight, textures, techniques, cuisine and its cultural associations.
 
 ## Step 2 — The idea (signature move)
 
-One unifying idea, subtle but decisive — a thread guests feel even if they
-can't name it. A flavour thread, a textural arc, a regional lens, or a
-restraint principle. One evocative sentence. E.g. "Brightness and restraint —
-citrus and herbs without heaviness."
+The idea sentence from the design. Hold every recipe against it: what in this
+dish carries the idea? If nothing does, change the dish, not the sentence.
 
 ## Step 3 — Adapted recipes
 
@@ -55,13 +55,14 @@ Principles:
 - **Season in layers, seal at the end**: early seasoning blossoms, late
   seasoning only corrects. Finish with a sealing element — a drop of acid,
   flaky salt, a drizzle of oil.
-- **Provenance**: name the variety or quality where the dish depends on it.
+- **Provenance**: name the variety or quality where the dish depends on it, and
+  the specific kind (region, maker, age) rather than the generic name, whichever
+  country it comes from.
+  Check that the user's shop sells it, or give the next best there.
 - **Flavour duration and temperature** are design choices (cold mutes
   sweetness; released aroma is lost aroma).
 - **Alternatives inline**: hard-to-find ingredient → a practical alternative
-  in parentheses *in the instruction step where it is used* ("Sauté the
-  chanterelles (if unavailable, cremini with a splash of porcini soaking
-  liquid)"). The ingredient list keeps the primary choice.
+  in parentheses *in the instruction step where it is used*. The ingredient list keeps the primary choice.
 - **Technique fallbacks**: specialist or slow technique (smoking, sous vide,
   dehydrating) → first ask whether it earns its place; if it does, keep it and
   give a simpler fallback in the same step.
@@ -69,10 +70,8 @@ Principles:
 ## Step 4 — Courses
 
 Group adapted recipes into courses: the dishes on the table at the same time
-(each course gets one wine pairing later). For each: `name` (short, evocative:
-"Poisson", "The Spread", "Primo"), `position` (1-based), `type` (natural
-to the cuisine — entrée/poisson/fromage; antipasti/primo/secondo/dolce; cold
-mezze/hot mezze; sakizuke/hassun/mukōzuke; shared plates; or simply
+(each course gets one pairing later). For each: `name` (short, natural to the cuisine), `position` (1-based), `type` (the
+term the menu's own cuisine uses, shared plates, or simply
 starter/main/dessert), `dishes` (`recipe` title + free-text `role`: hero,
 side, shared plate…), `why` (what this position sets up or resolves).
 
@@ -99,28 +98,15 @@ confident and practical — craft insight, not warnings. Only genuinely
 non-obvious moves; a clean classical dish may need one or none. This step
 writes notes only; don't revise the recipe here.
 
-## Creative constraints
+## Before you save
 
-- **Avoid the obvious**: name the most predictable answer to yourself and
-  reject it.
-- **Past the first idea**: the first dish that comes to mind is usually
-  the one this user already knows. Consider a few, keep the one with the most
-  life in it, and present it with confidence, without narrating the process.
-- **Complement = productive tension**: offer what the menu lacks (another
-  pillar, a contrasting texture, an unexpected temperature), not more of
-  what it has.
-- **Useful levers** when a dish feels expected: technique contrast,
-  temperature contrast, another cuisine's logic, the expected hero turned
-  into a background note, the texture the menu is missing. Let the logic
-  show in the course's `why`; don't name the lever.
-- **Simplify ruthlessly**: necessity test on every ingredient and technique.
-  Eight perfect ingredients beat fifteen with filler. When in doubt, leave it
-  out. Simple is not unmanipulated: food that reads as inevitable is the most
-  demanding standard.
+Taste the whole menu once more as a critic (`SKILL.md`, *Composing*, step 5),
+now with the real ingredient lists side by side: that is where a repeated
+garnish or a third purée shows. Then:
 
-## After writing
+- Every course opens with its `why`: what it sets up or resolves.
+- Every recipe with a decisive move says so in a chef's note.
+- Simplify: eight perfect ingredients beat fifteen with filler.
 
-Write the courses and recipes into the menu document (`menu-format.md`) and
-check it with `python scripts/validate.py`: courses numbered in order, every
-recipe complete, servings matching the guest count, no title leaning on the
-season. Then save it.
+Write it into the menu document (`menu-format.md`), run
+`python scripts/validate.py`, then save it.

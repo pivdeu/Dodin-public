@@ -11,11 +11,11 @@ from pathlib import Path
 
 GROCERIES = re.compile(r"^(groceries|grocery list|grocery|shopping( list)?|boodschappen(lijst)?|einkauf(sliste)?)\b", re.I)
 TIMELINE = re.compile(r"^(timeline|schedule|planning|tijdlijn|draaiboek|zeitplan|prep( plan)?|make[- ]ahead)\b", re.I)
-RESERVED = re.compile(r"^(notes?|wines?|wine (card|list|notes)|guests?|playlist|music|table|setup|budget|"
+RESERVED = re.compile(r"^(notes?|wines?|wine (card|list|notes)|(drinks|dranken|pairings)\s*$|guests?|playlist|music|table|setup|budget|"
                       r"mise en place|shopping|sources?|about)\b", re.I)
 COURSE = re.compile(r"^(\d+)[.)]\s*(.+)$")
 DASH = re.compile(r"\s+[—–-]{1,2}\s+")
-WINE = re.compile(r"^\s*(?:[-*]\s*)?\**\s*(?:wine|wijn|wein|vin|pairing|drink)\s*\**\s*[:：]\s*\**\s*(.+)$", re.I)
+WINE = re.compile(r"^\s*(?:[-*]\s*)?\**\s*(?:wine|wijn|wein|vin|pairing|drinks?|drank|dranken)\s*\**\s*[:：]\s*\**\s*(.+)$", re.I)
 BULLET = re.compile(r"^\s*[-*+]\s+(?:\[[ xX]\]\s+)?(.+?)\s*$")
 STEP = re.compile(r"^\s*\d+[.)]\s+")
 

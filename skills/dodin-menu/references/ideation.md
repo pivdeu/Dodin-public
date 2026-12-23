@@ -6,8 +6,7 @@ Distilled from `prompts/plan_discovery.py`, `propose_directions.py`,
 ## Reading the brief
 
 - **Recipes the user brings** are on the menu, adapted as needed, even when
-  they clash with a constraint (a Beef Wellington for a pescatarian table
-  becomes a salmon en croûte). Links "for inspiration" are context, not courses.
+  they clash with a constraint (keep the form, change what breaks the rule). Links "for inspiration" are context, not courses.
 - **Course count**: what the user asked for. Add a course only if the meal
   would be obviously incomplete (all savoury, nobody said "no dessert").
   Don't default to five; 3–5 is typical for a tasting menu.
@@ -19,43 +18,56 @@ Distilled from `prompts/plan_discovery.py`, `propose_directions.py`,
 ## Directions
 
 Offer two or three directions that are **genuinely different territories**,
-not three versions of one idea. Each: a short label, the idea and arc in a
-sentence or two, the courses in outline, and why it fits this occasion,
-season and region.
+not three versions of one idea, and not three famous dishes with sides. Each has
+a name, an idea about flavour in one sentence, one line per course, and why it
+fits this table. At least one comes out of a lens (below). If two directions
+could swap names, or an idea is only a way of serving ("everything at room
+temperature"), it isn't a direction yet.
 
 - When a direction centres on a technique, the technique should reveal the
   ingredient at its best, not show off.
 - When it departs from a classical pairing, know the structure it keeps.
-- Ingredient and moment: what is at peak in the user's region now; what the
+- Ingredient and moment: what is especially good right now; what the
   weather and occasion want.
 - The region decides what's in the shops, not which cuisine to cook. The
   user's dishes set the lineage.
 
-**If the directions feel safe**, deal yourself constraints:
-`python scripts/lenses.py` prints three random lenses (a technique, a
-culture, a structure, a texture or a flavour axis, combined in pairs), e.g.
-"Center on a smoked preparation — borrow from Georgian culinary logic". Let
-one or two reshape a direction. If a lens contradicts what the user asked,
-take its spirit or drop it; the user wins. (`lenses.py --pick FILE` picks
-one direction at random, preferring lens-driven ones, if you want the dice
-to choose for you.)
+**Lenses and dice, every time.** (With the Dodin connector, `start_menu` does steps 1
+and 3.) Left alone, you return to the same few good
+ideas. Chance is what gets you out, so use it for every new menu, before you have
+a favourite:
+
+1. `python scripts/lenses.py` deals three random lenses, each combining two of: a
+   technique, a culture, a structure, a texture, a flavour axis.
+2. Privately write one direction per lens, letting it reshape the whole menu, plus
+   one or two of your own.
+3. Put them in a file as `[{"label": …, "concept": …, "lens": … or null}]` and run
+   `python scripts/lenses.py --pick FILE`. It draws one, from the lens-driven ones.
+
+The drawn direction is one of those you show, worked out with as much care as the
+others; if the user wants a finished menu straight away, it *is* the menu. Set it
+aside only if it breaks something the user asked, and then draw again. The lens is
+scaffolding: let its logic show in the food, and don't mention lenses or dice. You
+may still recommend another direction. If a lens contradicts the user, take its
+spirit; the user wins.
 
 ## Searching for inspiration
 
-Use the host's web search; fetch a page when you need the actual recipe.
+Use the host's web search. Search *before* you have settled on the dishes: a
+search for a dish you already chose only confirms it. Open the page of a recipe
+you build on; a search result shows its name, not how it works.
 
 **Make queries a food editor would type**: concrete ingredient, technique,
 cuisine, chef or pairing. Never vibe-words ("surprising", "unexpected",
 "unusual", "creative", "unique", "elevated"): they find pages that *call
 themselves* surprising.
 
-Patterns that find non-obvious results:
-- chef: "beetroot Redzepi recipe", "celeriac Passard"
-- another cuisine's logic: "Japanese artichoke tasting menu"
-- technique-first: "koji-cured carrot", "hay-smoked duck"
-- fine dining: "[ingredient] Michelin recipe"
-- unexpected role: "parsnip white chocolate dessert"
-- pairing: "endive miso broth", "cauliflower coffee"
+Patterns that find non-obvious results, to fill in from your own direction:
+- chef: `<ingredient> <a chef known for unusual work with it>`
+- another cuisine's logic: `<cuisine> <ingredient> tasting menu`
+- technique-first: `<technique rarely used on it> <ingredient> recipe`
+- unexpected role: `<ingredient> <a course it almost never appears in>`
+- pairing: `<ingredient> <an ingredient it is rarely seen with>`
 
 **Language**: search a cuisine in its own language (French dessert → French).
 
@@ -73,6 +85,7 @@ showed, or `python scripts/fetch_recipe.py URL --out sources/`
 
 ## Presenting
 
-Short. The directions, then one question: which one, or what to change.
+Short, but with the reason to want it. The directions, each with
+its story in two or three sentences, which one you would cook and why, then one question: which one, or what to change.
 If you asked questions about the occasion, ask them in the same message,
 not before.
