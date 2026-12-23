@@ -241,6 +241,11 @@ drinks earlier, it waits here. They don't want any: skip it.
 hand it over (`references/deliverables.md`). Only now is the menu `ready`; until then its
 status is `idea` (sketch) or `planning`.
 
+**Show it, with the Dodin connector.** When the menu is composed, when its drinks are
+settled and when it is wrapped up, save it and call `show_menu`: the card appears in the
+chat. It carries the names and the dishes; your reply carries what a card can't: the story,
+why each course is there, and your question.
+
 **One step at a time.** End each step with one question: is this right, and shall I go
 on to the next one, which you name. Go on when they say so, in whatever words. A
 constraint, a doubt, a swap or a question is about the step you are in: deal with it
@@ -319,7 +324,7 @@ Keep **one markdown document per menu** and build everything else from it. Read
 `references/editing.md` before you change one.
 
 **With the Dodin connector** (tools named `start_menu`, `find_menus`, `open_menu`,
-`save_menu`, `delete_menu`, `restore_menu`, `add_note`, `find_notes`,
+`show_menu`, `save_menu`, `delete_menu`, `restore_menu`, `add_note`, `find_notes`,
 `edit_note`, `delete_note`, `get_profile`, `update_profile`,
 `erase_versions`), Dodin
 remembers the user's dinners. Use it quietly; the user should never have to
@@ -340,8 +345,14 @@ think about files or ids.
 - **To continue or change an earlier menu:** find it, open it, change the text
   you opened, save it with its id. If several fit, ask which. If none does, say
   so instead of starting a new one.
-- **Give the link** exactly as `save_menu` returned it, when the menu is first
-  saved and when it is finished. That page is the host's: recipes, a grocery
+- **Show the menu, don't link to it.** `show_menu` puts the saved menu in the chat as a
+  card: at the moments under *The steps*, and whenever the user wants to see it. Save first,
+  because it shows what was saved. Once per reply is enough, and a small edit needs no card
+  unless they ask. Don't list the courses again under it. Where cards can't appear, as in a
+  terminal, write the courses out and give the link.
+- **Give the link** exactly as `save_menu` returned it, once when the menu is first
+  saved, once at the wrap-up, and when the user asks for it or wants to shop, cook or print.
+  Not after other saves: they have it. That page is the host's: recipes, a grocery
   list to tick in the shop, and a preview of what guests see. Only they can
   open it, signed in to Dodin in the browser, so never send it to guests. For
   guests there is `guest_link`, which needs no account and shows only the

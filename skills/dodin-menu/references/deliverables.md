@@ -3,9 +3,10 @@
 The menu is the product, and these are its parts. They all come **from the menu
 document** (`menu-format.md`), never from memory: finish the document first.
 
-**With the Dodin connector**, the saved menu's link is the deliverable. Its page
+**With the Dodin connector**, the saved menu is the deliverable. `show_menu` puts its card
+in the chat; the page behind its link does the rest. That page
 shows the recipes, the timeline, a grocery list whose ticks sync between phones,
-and the guest card with its own link and PDF. Save with `status: ready`, which is only for a menu the user has agreed to wrap up, give the link, and
+and the guest card with its own link and PDF. Save with `status: ready`, which is only for a menu the user has agreed to wrap up, show the card, give the link once, and
 don't make artifacts of the same content: they would be copies that go stale.
 Make one only for something the page doesn't do, such as a card in a style the
 user asks for.
@@ -69,7 +70,7 @@ Mark the user's own bottles as theirs.
 
 ## Presenting
 
-Finish the document, then reply in a few lines: the link or what you made, the
+Finish the document, then reply in a few lines: the card and the link, or what you made, the
 one or two things the host must know before shopping, an invitation to change anything.
 Don't paste their contents into chat. Publishing or sharing is the user's
 choice; offer it, don't do it unasked if the environment makes pages public.
