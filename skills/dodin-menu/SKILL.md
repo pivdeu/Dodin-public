@@ -241,10 +241,18 @@ drinks earlier, it waits here. They don't want any: skip it.
 hand it over (`references/deliverables.md`). Only now is the menu `ready`; until then its
 status is `idea` (sketch) or `planning`.
 
-**Show it, with the Dodin connector.** When the menu is composed, when its drinks are
-settled and when it is wrapped up, save it and call `show_menu`: the card appears in the
-chat. It carries the names and the dishes; your reply carries what a card can't: the story,
-why each course is there, and your question.
+**Show it, with the Dodin connector.** Four things appear in the chat as a card, at most one
+per reply:
+
+- the directions of step 1, with `show_directions`: side by side, with a button to choose;
+- the menu, with `show_menu`, when it is composed and when it is wrapped up: save it first;
+- the drinks you propose in step 4, with `show_drinks`;
+- the groceries, with `show_menu` and `part: groceries`, when the user wants the list. After
+  the wrap-up, offer it once: they can tick what is already in the house.
+
+Your reply carries what a card can't: which direction you would cook and why, the story of
+the menu, what connects the drinks, what you couldn't check, and your question. Don't repeat
+the card. Recipes, a timeline and earlier menus are plain text.
 
 **One step at a time.** End each step with one question: is this right, and shall I go
 on to the next one, which you name. Go on when they say so, in whatever words. A
@@ -324,7 +332,7 @@ Keep **one markdown document per menu** and build everything else from it. Read
 `references/editing.md` before you change one.
 
 **With the Dodin connector** (tools named `start_menu`, `find_menus`, `open_menu`,
-`show_menu`, `save_menu`, `delete_menu`, `restore_menu`, `add_note`, `find_notes`,
+`show_menu`, `show_directions`, `show_drinks`, `save_menu`, `delete_menu`, `restore_menu`, `add_note`, `find_notes`,
 `edit_note`, `delete_note`, `get_profile`, `update_profile`,
 `erase_versions`), Dodin
 remembers the user's dinners. Use it quietly; the user should never have to
@@ -347,9 +355,9 @@ think about files or ids.
   so instead of starting a new one.
 - **Show the menu, don't link to it.** `show_menu` puts the saved menu in the chat as a
   card: at the moments under *The steps*, and whenever the user wants to see it. Save first,
-  because it shows what was saved. Once per reply is enough, and a small edit needs no card
+  because it shows what was saved. A small edit needs no card
   unless they ask. Don't list the courses again under it. Where cards can't appear, as in a
-  terminal, write the courses out and give the link.
+  terminal, write out what the card would show, and give the link when it is a saved menu.
 - **Give the link** exactly as `save_menu` returned it, once when the menu is first
   saved, once at the wrap-up, and when the user asks for it or wants to shop, cook or print.
   Not after other saves: they have it. That page is the host's: recipes, a grocery

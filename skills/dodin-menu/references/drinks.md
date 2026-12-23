@@ -199,6 +199,11 @@ document:
 - how many bottles to buy and what that costs together;
 - what you couldn't find or check.
 
+With the Dodin connector, `show_drinks` shows the lines per course and adds up the total, so the
+reply holds the thesis, what you couldn't find or check, and your question. Its `source` is the
+list of §3 (`found`, `seen`, `not_found`), plus `own` for their bottles and `style` when there is no
+shop. It stores nothing: once they agree, record the result (§8).
+
 Offer an alternative only where the choice is real. Then ask whether this is right
 before you wrap up. When they change one bottle, look again at its neighbours, and leave
 the rest alone.

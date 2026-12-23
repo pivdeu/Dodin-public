@@ -6,7 +6,8 @@ document** (`menu-format.md`), never from memory: finish the document first.
 **With the Dodin connector**, the saved menu is the deliverable. `show_menu` puts its card
 in the chat; the page behind its link does the rest. That page
 shows the recipes, the timeline, a grocery list whose ticks sync between phones,
-and the guest card with its own link and PDF. Save with `status: ready`, which is only for a menu the user has agreed to wrap up, show the card, give the link once, and
+and the guest card with its own link and PDF. Save with `status: ready`, which is only for a menu the user has agreed to wrap up, show the card, give the link once, offer to show
+the groceries in the chat so they can tick what they have, and
 don't make artifacts of the same content: they would be copies that go stale.
 Make one only for something the page doesn't do, such as a card in a style the
 user asks for.
