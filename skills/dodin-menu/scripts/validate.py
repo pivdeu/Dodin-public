@@ -116,9 +116,9 @@ def check(menu: Menu) -> tuple[list[str], list[str]]:
     # What makes it a menu rather than a list: a name, an idea, a reason per course.
     if courses and (len(courses) > 1 or meta.get("guests") or finished and menu.of("timeline")):
         if not menu.tagline:
-            (warnings if status == "served" else errors).append("no idea: write it as a '> ' line under the title, one sentence about flavour")
+            (warnings if status == "served" else errors).append("no line under the title: write one '> ' sentence that says what kind of meal is waiting")
         if hit := words(menu.title) & OCCASION_WORDS:
-            warnings.append(f"the title names the occasion ({', '.join(sorted(hit))}): name the idea instead")
+            warnings.append(f"the title names the occasion ({', '.join(sorted(hit))}): give it a name that invites")
         for c in courses if status != "idea" else []:
             before = c.recipes()[0] if c.recipes() else ("", [])
             prose = [x for x in before[1] if x.strip() and not WINE.match(x) and not BULLET.match(x) and not STEP.match(x)]

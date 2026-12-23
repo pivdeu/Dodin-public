@@ -19,7 +19,7 @@ status: planning
 shop: <where the drinks come from>
 ---
 # <name of the menu>
-> <the idea, in one sentence about flavour>
+> <what kind of meal is waiting, in one sentence>
 
 ## <Moment> — <what it is>
 Wine: <wine> (€<price>)
@@ -61,7 +61,7 @@ temperature, when to open, product links; the user's own bottles marked>
 - [ ] <quantity> <ingredient>
 
 ## Notes
-<the brief and constraints, the direction chosen, decisions worth remembering;
+<the brief and constraints, the flavour idea, the direction chosen, decisions worth remembering;
 after the dinner: what worked, what guests said>
 ```
 
@@ -73,13 +73,15 @@ groceries unless the user wants them.
 
 ## What the shape means
 
-- **`title` and the `>` line under it** are the menu's name and its idea, about
-  flavour. Not the occasion, the guests or how it is served; that is for `Notes`.
+- **`title` and the `>` line under it** are an invitation: what this meal is, for
+  someone who hasn't cooked it. Not the occasion, the guests or how it is served, and not
+  your flavour idea spelled out. That one goes in `Notes`, as `- Idea: …`, so that later changes
+  can be tested against it.
 - **The first lines of a course** say why it is there, before its recipes.
 - **Front matter.** `title`; `date` as `2026-11-21` (leave it out if unknown);
   `guests` are names, for finding "the Jansens" later; `count` is everyone
-  at the table, the host included; `status` is `idea`, `planning`, `ready` or
-  `served`; `shop` is where the drinks come from. Only write what you know.
+  at the table, the host included; `status` is `idea` (a sketch), `planning` (composed, recipes or drinks in the
+  making), `ready` (wrapped up, with timeline and groceries) or `served`; `shop` is where the drinks come from. Only write what you know.
 - **`## 1. Name — dishes`** is a course. Name and dishes go on the guest card
   as written.
 - **`Wine:`**, or **`Drink:`** for anything else, on its own line, one per course,

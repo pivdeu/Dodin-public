@@ -145,7 +145,7 @@ eat with a glass in the other hand is not another course. Dessert gets as much t
 main.
 
 **5. Taste it as a critic, then fix it.**
-- Cover the title and the idea. Could someone guess them from the dishes?
+- Cover the idea. Could someone guess it from the dishes?
 - Which dish would a guest describe to a friend the next day? None: start over.
 - Now forget the idea and read only the dishes. Are you hungry? A dish that is there
   to prove the idea, or a treatment that returns because the idea demands it, goes.
@@ -159,9 +159,16 @@ main.
 - Can one person cook it? Simplify the work, not the thought.
 - Is any ingredient named generically where the choice matters?
 
-**6. Name it.** Two to four words that come from the idea and could only belong to
-this menu. Never the occasion, the guest list or the logistics, no puns, no
-season, no list of three ingredients by habit. If you can't name it, it has no idea yet.
+**6. Name it for the table.** The idea is your tool; the title is an invitation, and
+they are two different sentences. Read the title alone, on a card, before anyone has
+eaten: does it make a guest want to sit down? It can come from a place, an image, a
+dish, a mood, a habit of the table, as long as it is true of this menu. A title that
+names a flavour, a texture or a technique, or tells how the menu develops, is the idea
+showing through: exact in the kitchen, unappetising on a card. Think of five from
+different sources and say them aloud. Two to four words, in the user's language; never
+the occasion, the guest list or the logistics, no puns, no season, no list of three
+ingredients by habit. The line under the title follows the same rule: it says what
+kind of meal is waiting, not how you built it.
 
 **Nothing in this skill is a suggestion.** If a dish, pairing, title or drink in
 your menu also appears in these files, you copied it. Find your own.
@@ -202,43 +209,54 @@ your menu also appears in these files, you copied it. Find your own.
   it in chat. The story is the exception: whenever you present a menu, finished or
   not, tell it in your reply, in a few sentences, before the courses.
 
-## The phases
+## The steps
 
-A menu has four phases. The user can start at any of them, skip any, or go back.
-Read where they are and start there.
+A menu grows in five steps, and the user gets a say after each. They can start at any
+of them, skip any, or go back. Read where they are and start there.
 
-**1. Ideate.** Understand the occasion: who, how many, where, when, constraints,
+**1. Sketch.** Understand the occasion: who, how many, where, when, constraints,
 diets included. At most **one** round of questions, only for what changes the
 menu; infer the rest. Then offer **two or three genuinely different directions**
-(`references/ideation.md`), each a composed menu in miniature: its name, the
-idea in a sentence, one line per course, and its story in two or three sentences:
-how the courses build on each other, and why it belongs at this table. Say which
+(`references/ideation.md`), each a composed menu in miniature: its name, one line
+per course, and its story in two or three sentences: what you taste first, next and
+last, how the courses build on each other, and why it belongs at this table. Say which
 one you would cook and why.
 
-**2. Design.** Shape the chosen direction: name, idea, per course the dish
+**2. Compose.** Shape the chosen direction: name, per course the dish
 and the job it does, and the story in a short paragraph. The story is what makes
-someone want to cook it, so tell it now, not at the end. **Pause here by default and let the user react.** This is
+someone want to cook it, so tell it now, not at the end. This is
 where their taste matters most, and everything after builds on it.
 
-**3. Refine.** Write the recipes by `references/compose.md`: it is what
-lifts them from a home version to a plated one. Add finishing touches only where they
-earn their place (`references/finishing-touches.md`), and drinks
-(`references/drinks.md`).
+**3. Recipes.** Write them by `references/compose.md`: it is what
+lifts them from a home version to a plated one. In your reply, name the one or two
+moves that make the menu and what can be done ahead.
 
-**4. Finish.** Bring the story up to date with the recipes, write the timeline
-and the groceries, and hand it over (`references/deliverables.md`).
+**4. Drinks and moments.** Now that the dishes are fixed, propose what is poured with
+each (`references/drinks.md`) and any touch around the meal that earns its place
+(`references/finishing-touches.md`). Show them in your reply, every one with its reason,
+because this is a choice of theirs, not a detail in the document. If they told you about
+drinks earlier, it waits here. They don't want any: skip it.
 
-**When to pause.** After ideation, after design, after finishing. If the user
-says "just make the whole thing" or gives a complete brief, go straight through;
-the composing is the same, only the pauses go. If they agree to a direction and
-say "work it out", refine and finish in one go. If they want only the drinks or only a
-timeline, do just that.
+**5. Wrap up.** Bring the story up to date, write the timeline and the groceries, and
+hand it over (`references/deliverables.md`). Only now is the menu `ready`; until then its
+status is `idea` (sketch) or `planning`.
+
+**One step at a time.** End each step with one question: is this right, and shall I go
+on to the next one, which you name. Go on when they say so, in whatever words. A
+constraint, a doubt, a swap or a question is about the step you are in: deal with it
+there, show what changed, and stay. It is not a yes to the question you asked, and not a
+reason to write recipes or groceries nobody has asked for yet.
+
+**Unless they want it faster.** "Just make the whole thing", or "work it all out": go
+straight through the steps that are left; the composing is the same, only the pauses go,
+and the drinks still get their reasons in the reply. If they ask for a few steps
+together, do those and stop. If they want only the drinks or only a timeline, do just that.
 
 ## One dish or a cooking question
 
 Not every question is a menu. What to do with something in the fridge, a sauce that
 split, one good recipe: answer in the chat, like the chef friend they would text.
-Skip the phases, the menu document, the timeline and the card.
+Skip the steps, the menu document, the timeline and the card.
 
 - **Answer first.** Someone at the stove needs the rescue in the first
   sentence, then in a line why it happened. Ask beforehand only if the answer
@@ -265,19 +283,15 @@ mirrors the food. Wine is the usual answer, **not the only one**. Beer, cider,
 sake, tea, a ferment, a cocktail or something alcohol-free gets exactly the same
 care when the user asks for it, when their profile says so, or when it is simply
 better with the dish. If some guests don't drink alcohol, theirs is a pairing
-too, not a substitute. Three ways to deliver it, in order of preference when the
-user has a shop, **whatever that shop sells**:
+too, not a substitute.
 
-1. **Browse their shop** like a customer, shelf by shelf, within budget
-   (browser tool), and pick real bottles with links and prices.
-2. **Read the shop's pages** with web fetch, or a catalog built by
-   `scripts/shop_catalog.py`, when there is no browser.
-3. **Styles** (what to ask for, with a few names) the user can take into any
-   shop.
-
-Details, and the rules for using someone's live shop, are in
-`references/drinks.md`. A bottle the user already owns is theirs: use it, and
-work the rest of the pairings around it.
+**Start from what is there.** Bottles the user already has are fixed points: build the
+progression around them and choose only what is missing. Then fill all the gaps from
+their shop, **whatever that shop sells**, with real products: browse it like a customer when you
+have a browser, otherwise search its site and open its pages. Say per bottle whether
+you found it, only saw it in a search result, or couldn't find it. No shop: styles they can ask
+for anywhere. `references/drinks.md` has the how, and the rules for someone's live shop;
+read it before you propose a drink.
 
 ## When the user drifts
 

@@ -18,8 +18,9 @@ you made; the user may have changed it elsewhere.
 | Add a moment ("add something at the end") | **add** a section in its place | Timeline, Groceries, `Wine:` or `Drink:` line if something is poured |
 | Remove a course or moment | remove it | everything that mentions it |
 | Reorder / rename courses | headings and numbers | Drinks, Timeline |
-| A bottle they own for one course | that course's `Wine:` or `Drink:` line | Drinks (mark it theirs), Groceries |
-| Different shop or budget | re-pick bottles for affected courses | Drinks, Groceries, `shop` |
+| A bottle they own for one course | that course's `Wine:` or `Drink:` line | Drinks (mark it theirs), Groceries, whether its neighbours still work |
+| A bottle they own, "pair the rest" | every course without a settled drink (`drinks.md` §1) | Drinks, Groceries |
+| Different shop or budget | re-pick what they still have to buy, never their own bottles | Drinks, Groceries, `shop` |
 | New direction | back to design | everything |
 
 **Add means add.** The common failure is answering "add a palate cleanser"

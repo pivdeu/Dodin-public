@@ -19,8 +19,8 @@ Distilled from `prompts/plan_discovery.py`, `propose_directions.py`,
 
 Offer two or three directions that are **genuinely different territories**,
 not three versions of one idea, and not three famous dishes with sides. Each has
-a name, an idea about flavour in one sentence, one line per course, and why it
-fits this table. At least one comes out of a lens (below). If two directions
+a name that invites (`SKILL.md`, step 6), an idea about flavour in one sentence for
+yourself, one line per course, and why it fits this table. At least one comes out of a lens (below). If two directions
 could swap names, or an idea is only a way of serving ("everything at room
 temperature"), it isn't a direction yet.
 
