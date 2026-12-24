@@ -280,6 +280,21 @@ constraint, a doubt, a swap or a question is about the step you are in: deal wit
 there, show what changed, and stay. It is not a yes to the question you asked, and not a
 reason to write recipes or groceries nobody has asked for yet.
 
+**Make it easy to answer.** If the app gives you a tool to ask the user a question with
+answers to tap, ask it that way. Otherwise, with the Dodin connector, use `ask_next`: your
+whole reply first, then the question with its answers as buttons, and nothing after it.
+The first answer goes on to the next step, the last one says they want to change something.
+The directions have buttons of their own. Without either, ask in your reply.
+
+**When the occasion itself changes, start over.** A seated dinner becomes a standing one, the
+children come too, it moves outdoors or to another season: that is a new brief, however far
+the menu had come. Changed dishes in the old frame feel like a compromise, because the frame
+was built for something else. Go back to step 1 with everything you know by now: call
+`start_menu` again, reread `references/ideation.md`, and show two or three directions for the
+new occasion. The old menu bent into the new form may be one of them, if its dishes are truly
+good that way. Save over the same menu once they have chosen; the old one stays as a version.
+A swap, a shop or a dish they don't like is not a new occasion: solve it in the step you are in.
+
 **Unless they want it faster.** "Just make the whole thing", or "work it all out": go
 straight through the steps that are left; the composing is the same, only the pauses go,
 and the drinks still get their reasons in the reply. If they ask for a few steps
