@@ -155,7 +155,7 @@ def check(menu: Menu) -> tuple[list[str], list[str]]:
             before = c.recipes()[0] if c.recipes() else ("", [])
             prose = [x for x in before[1] if x.strip() and not WINE.match(x) and not BULLET.match(x) and not STEP.match(x)]
             if before[0] or not prose:
-                warnings.append(f"course '{c.name}' doesn't say why it is there, under its heading")
+                warnings.append(f"course '{c.name}' has no line under its heading that makes you look forward to it")
         if status != "idea" and not any(s.name.lower() == "about" for s in menu.sections):
             warnings.append("no '## About': the story of the menu")
 

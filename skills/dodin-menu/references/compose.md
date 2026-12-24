@@ -104,7 +104,8 @@ Taste the whole menu once more as a critic (`SKILL.md`, *Composing*, step 5),
 now with the real ingredient lists side by side: that is where a repeated
 garnish or a third purée shows. Then:
 
-- Every course opens with its `why`: what it sets up or resolves.
+- Every course opens with a line or two that make you want it (`writing.md`). Its `why`, what it sets up or
+  resolves, is for you to compose by, and goes into the story.
 - Every recipe with a decisive move says so in a chef's note.
 - Simplify: eight perfect ingredients beat fifteen with filler.
 

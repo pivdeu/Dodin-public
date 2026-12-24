@@ -247,13 +247,13 @@ of them, skip any, or go back. Read where they are and start there.
 
 **1. Sketch.** Understand the occasion: who, how many, where, when, constraints,
 diets included. At most **one** round of questions, only for what changes the
-menu; infer the rest. Then offer **two or three genuinely different directions**
+menu; infer the rest, but not allergies and diets: if you don't know them, ask along with the directions. Then offer **two or three genuinely different directions**
 (`references/ideation.md`), each a composed menu in miniature: its name, one line
 per course, and its story in two or three sentences: what makes it one meal, what
 people will taste, and why it belongs at this table. Recommend the drawn one, and say why.
 
 **2. Compose.** Shape the chosen direction: name, per course the dish
-and the job it does, and the story in a short paragraph. The story is what makes
+and a line or two that tempt (the job it does stays your business), and the story in a short paragraph. The story is what makes
 someone want to cook it, so tell it now, not at the end. This is
 where their taste matters most, and everything after builds on it.
 

@@ -9,12 +9,13 @@ served hot or cold and when it comes out of the oven is for the cook.
 | Text | Reader | Its job |
 |---|---|---|
 | title, the `>` line, course names, the dishes after the dash, moments | guests | tempt |
-| the lines under a course, `About`, your story in the chat | the host | make them want to cook it |
+| the lines under a course | the host | tempt, just the same |
+| `About`, your story in the chat | the host | make them want to cook it |
 | recipes, `Timeline`, `Notes` | the cook | be exact; here plain is right |
 
-The common failure is writing the first two like the third: a course called after its
-temperature or its place in the oven, a dish line that lists every component, a reason
-that is really a serving instruction.
+The common failure is writing what should tempt as if it were for the cook: a course called after its
+temperature or its place in the oven, a dish line that lists every component, a
+description that is the recipe in prose.
 
 ## Find the voice of this menu
 
@@ -42,7 +43,7 @@ and most menus sit somewhere else. Two menus in a row in the same voice is a hab
 - **Leave something out.** Name what makes someone hungry or curious and keep the rest
   for the plate. A guest who has read everything has nothing left to discover.
 - **But never mislead.** They should know roughly what they are getting. The surprise is how
-  good it is, not what it is. What someone must know, such as an allergen, the host hears from you.
+  good it is, not what it is. Allergens are for the host, not for the card (below).
 - **One precise word** beats three adjectives. An origin, a cut, a way of cooking that you can
   almost smell. If a word would fit any dish, it says nothing about this one.
 - **No praise.** A card that calls itself delicious, refined or surprising is selling. One that
@@ -53,11 +54,14 @@ and most menus sit somewhere else. Two menus in a row in the same voice is a hab
 - **Read the card aloud**, only what guests see, from top to bottom. Is it one voice? Would you
   want to be invited? Then read each course name alone: if it could stand on any menu, find another.
 
-The lines under a course are for the host, and may say more: what is lovely about it, and what it
-does after the course before. Two or three sentences with an appetite. Don't walk through the parts and how
-each is made: that is the recipe again, only in prose. Pick the one thing you would tell a friend about
-this dish, and why it comes here. What to set out when goes in the timeline. The same holds for
-your reply in the chat.
+**The lines under a course only tempt too**, in the document and in your reply. One to three sentences that
+make people look forward to it. Nobody has to choose from this menu, so nobody needs to be told
+what is in a dish: not the parts, not how it is made, not when it is set out. The story tells how the courses
+follow each other; the rest is in the recipes, for whoever wants to look.
+
+**Diets and allergens stay out of the menu**: not in a name, a dish line or the lines under a course. They are the one
+thing the host does need to know, so ask about them with the directions if you don't know, compose by them, and tell the
+host in your reply, in a line, what is in there that someone might not eat. Keep it in `Notes`.
 
 ### Cut the dish line
 
@@ -68,7 +72,7 @@ Write the line, then go through it word by word:
 2. Which one makes them curious? Keep one of those.
 3. Everything else, the base, the garnish, the seasoning, what is served beside it, has to earn its
    place in this voice. A formal card may name the sauce and the garnish; a spoken one hardly ever does. What goes is still in the
-   recipe and in your lines for the host.
+   recipe.
 
 A shared table is not an inventory either. Name what it turns around and one or two things people will
 reach for; let the rest be found. If every dish on the card has the same number of parts, you

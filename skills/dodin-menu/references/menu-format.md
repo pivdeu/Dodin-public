@@ -29,7 +29,7 @@ Wine: <wine> (€<price>)
 ## 1. <Course> — <the dishes, as guests read them>
 Drink: <what is poured, if it isn't wine> (€<price>)
 
-<why this course is here: what is lovely about it, what it does after the one before; no serving instructions>
+<one to three sentences that make you look forward to it; not what is in it or how it is served>
 
 ### <Dish>
 Serves 6 · <work> min + <cooking> min · <what can be made ahead>
@@ -77,7 +77,7 @@ groceries unless the user wants them.
   someone who hasn't cooked it. Not the occasion, the guests or how it is served, and not
   your flavour idea spelled out. That one goes in `Notes`, as `- Idea: …`, so that later changes
   can be tested against it. The voice of the card goes there too, as `- Voice: …`.
-- **The first lines of a course** say why it is there, before its recipes.
+- **The first lines of a course** tempt, before its recipes. No components, no logistics, no diets.
 - **Front matter.** `title`; `date` as `2026-11-21` (leave it out if unknown);
   `guests` are names, for finding "the Jansens" later; `count` is everyone
   at the table, the host included; `status` is `idea` (a sketch), `planning` (composed, recipes or drinks in the
