@@ -60,8 +60,8 @@ what is in a dish: not the parts, not how it is made, not when it is set out. Th
 follow each other; the rest is in the recipes, for whoever wants to look.
 
 **Diets and allergens stay out of the menu**: not in a name, a dish line or the lines under a course. They are the one
-thing the host does need to know, so ask about them with the directions if you don't know, compose by them, and tell the
-host in your reply, in a line, what is in there that someone might not eat. Keep it in `Notes`.
+thing the host does need to know, so ask with the directions what someone doesn't eat if you don't know, compose by it, and tell the
+host in your reply, in a line, what is in there that someone might not eat. `Notes` says who doesn't eat what and how strictly, never why.
 
 ### Cut the dish line
 

@@ -61,7 +61,7 @@ temperature, when to open, product links; the user's own bottles marked>
 - [ ] <quantity> <ingredient>
 
 ## Notes
-<the brief and constraints, the flavour idea, the direction chosen, decisions worth remembering;
+<the brief and constraints (who doesn't eat what and how strictly, never why), the flavour idea, the direction chosen, decisions worth remembering;
 after the dinner: what worked, what guests said>
 ```
 

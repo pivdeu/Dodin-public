@@ -36,6 +36,10 @@ koud koude fris frisse warm warme heet hete lauw lauwe zoet zoete hartig hartige
 from the out of and then uit de het van en dan froid chaud frais sucré four du et kalt warm frisch süß ofen aus dem und""".split())
 ONE_AFTER_ANOTHER = re.compile(r"\b(then|followed by|daarna|gevolgd door|vervolgens|puis|danach)\b", re.I)
 NO_MOMENTS = re.compile(r"\b(moments?|momenten)\s*:", re.I)
+# Why someone doesn't eat something. A menu needs what and how strictly, not a medical reason.
+REASON = re.compile(r"(?<!\bno )(?<!\bgeen )(?<!\bwithout )(?<!\bzonder )\b(?:allerg(?:y|ies|ic|ie|ieën|isch|ique|isch\w*)|(?:\w+-?)?intoleran\w*|(?:\w+-?)?intolérant\w*|"
+                    r"co?eliac\w*|coeliakie|zöliakie|anaphyla\w*|diabet\w*|pregnan\w*|zwanger\w*|enceinte|schwanger\w*)\b", re.I)
+NO_REASON = "it says why someone doesn't eat something: write only what they don't eat and how strictly (also if not even traces), not the reason"
 STOP = set("""g kg ml cl l tsp tbsp cup cups oz lb large small medium fresh unsalted salted cold cubed trimmed for or of
 and the to finish a an about whole half removed roe dried dark light hand dived picked white yolk zest leaf juice
 peeled sliced chopped finely extra water ice
@@ -158,6 +162,9 @@ def check(menu: Menu) -> tuple[list[str], list[str]]:
                 warnings.append(f"course '{c.name}' has no line under its heading that makes you look forward to it")
         if status != "idea" and not any(s.name.lower() == "about" for s in menu.sections):
             warnings.append("no '## About': the story of the menu")
+
+    if REASON.search("\n".join([" ".join(meta.values()), *(f"{s.name} {s.text}" for s in menu.sections)])):
+        warnings.append(NO_REASON)
 
     if any(c.wine for c in courses):
         warnings += [f"course '{c.name}' has no Wine: or Drink: line, others do" for c in courses if not c.wine]
