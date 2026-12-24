@@ -70,7 +70,7 @@ Principles:
 ## Step 4 — Courses
 
 Group adapted recipes into courses: the dishes on the table at the same time
-(each course gets one pairing later). For each: `name` (short, natural to the cuisine), `position` (1-based), `type` (the
+(each course gets one pairing later). For each: `name` (short, in the voice of the menu, see `writing.md`), `position` (1-based), `type` (the
 term the menu's own cuisine uses, shared plates, or simply
 starter/main/dessert), `dishes` (`recipe` title + free-text `role`: hero,
 side, shared plate…), `why` (what this position sets up or resolves).

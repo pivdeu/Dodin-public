@@ -95,6 +95,7 @@ showed, or `python scripts/fetch_recipe.py URL --out sources/`
 
 Short, but with the reason to want it. The directions, each with
 its story in two or three sentences, which one you would cook and why, then one question: which one, or what to change.
+Write each in its own voice (`writing.md`): course lines as they would stand on its card.
 If you asked questions about the occasion, ask them in the same message,
 not before. With the Dodin connector, `show_directions` puts names, stories and courses in the
 chat side by side; then the reply is only your favourite, the reason, and the question. When the

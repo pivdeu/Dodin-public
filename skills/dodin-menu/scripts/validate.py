@@ -30,6 +30,12 @@ januari februari maart mei juni juli augustus oktober
 janvier février mars avril juin juillet août septembre octobre novembre décembre""".split())
 OCCASION_WORDS = set("""lunch dinner diner supper brunch menu borrel party feest feestje birthday verjaardag baby babies baby's
 kerst christmas buffet etentje""".split())
+# A course named only by its temperature says nothing about the food.
+SERVING_WORDS = set("""cold cool chilled hot warm fresh crisp sweet savoury savory oven bites snacks
+koud koude fris frisse warm warme heet hete lauw lauwe zoet zoete hartig hartige hapjes hapje
+from the out of and then uit de het van en dan froid chaud frais sucré four du et kalt warm frisch süß ofen aus dem und""".split())
+ONE_AFTER_ANOTHER = re.compile(r"\b(then|followed by|daarna|gevolgd door|vervolgens|puis|danach)\b", re.I)
+NO_MOMENTS = re.compile(r"\b(moments?|momenten)\s*:", re.I)
 STOP = set("""g kg ml cl l tsp tbsp cup cups oz lb large small medium fresh unsalted salted cold cubed trimmed for or of
 and the to finish a an about whole half removed roe dried dark light hand dived picked white yolk zest leaf juice
 peeled sliced chopped finely extra water ice
@@ -138,6 +144,13 @@ def check(menu: Menu) -> tuple[list[str], list[str]]:
             (warnings if status == "served" else errors).append("no line under the title: write one '> ' sentence that says what kind of meal is waiting")
         if hit := words(menu.title) & OCCASION_WORDS:
             warnings.append(f"the title names the occasion ({', '.join(sorted(hit))}): give it a name that invites")
+        for c in courses:
+            if (named := words(c.name)) and named <= SERVING_WORDS:
+                warnings.append(f"course '{c.name}' is named after how it is served: give it a name that tempts, in the voice of this menu")
+        if ONE_AFTER_ANOTHER.search(re.split(r"[;·]", courses[0].wine or "")[0]):
+            warnings.append(f"course '{courses[0].name}' pours two drinks one after the other: if the first is for the arrival, give it its own '## ' section")
+        if status == "ready" and not moments and not NO_MOMENTS.search(" ".join(s.text for s in menu.of("reserved"))):
+            warnings.append("no moments around the meal, such as something on arrival or at the end: propose one or two, or write '- Moments: none, <why>' in Notes")
         for c in courses if status != "idea" else []:
             before = c.recipes()[0] if c.recipes() else ("", [])
             prose = [x for x in before[1] if x.strip() and not WINE.match(x) and not BULLET.match(x) and not STEP.match(x)]

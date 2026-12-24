@@ -13,7 +13,8 @@ you made; the user may have changed it elsewhere.
 | A word, a typo, a sentence | that text | the same name elsewhere |
 | Add/remove a grocery item | Groceries | nothing else |
 | Tweak a recipe | that recipe | Groceries, Timeline if timing changed |
-| Swap a dish | course heading + recipe | *What did it do?* below; everything that mentions it, the drink for that course |
+| Another tone, or a name they don't like | everything guests read, in the new voice (`writing.md`) | `Voice` in Notes; the profile, if they mean menus in general |
+| Swap a dish | course heading, in the voice of the menu, + recipe | *What did it do?* below; everything that mentions it, the drink for that course |
 | Buy, skip or simplify something they were going to make | that recipe | *What did it do?* below; Timeline, Groceries, the story |
 | Add a moment ("add something at the end") | **add** a section in its place | Timeline, Groceries, `Wine:` or `Drink:` line if something is poured |
 | Remove a course or moment | remove it | everything that mentions it |

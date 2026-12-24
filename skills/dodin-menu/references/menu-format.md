@@ -24,12 +24,12 @@ shop: <where the drinks come from>
 ## <Moment> — <what it is>
 Wine: <wine> (€<price>)
 
-<how to serve it>
+<what it does for the evening, and how to serve it>
 
 ## 1. <Course> — <the dishes, as guests read them>
 Drink: <what is poured, if it isn't wine> (€<price>)
 
-<why this course is here: what it sets up or resolves>
+<why this course is here: what is lovely about it, what it does after the one before; no serving instructions>
 
 ### <Dish>
 Serves 6 · <work> min + <cooking> min · <what can be made ahead>
@@ -76,14 +76,14 @@ groceries unless the user wants them.
 - **`title` and the `>` line under it** are an invitation: what this meal is, for
   someone who hasn't cooked it. Not the occasion, the guests or how it is served, and not
   your flavour idea spelled out. That one goes in `Notes`, as `- Idea: …`, so that later changes
-  can be tested against it.
+  can be tested against it. The voice of the card goes there too, as `- Voice: …`.
 - **The first lines of a course** say why it is there, before its recipes.
 - **Front matter.** `title`; `date` as `2026-11-21` (leave it out if unknown);
   `guests` are names, for finding "the Jansens" later; `count` is everyone
   at the table, the host included; `status` is `idea` (a sketch), `planning` (composed, recipes or drinks in the
   making), `ready` (wrapped up, with timeline and groceries) or `served`; `shop` is where the drinks come from. Only write what you know.
 - **`## 1. Name — dishes`** is a course. Name and dishes go on the guest card
-  as written.
+  as written, so they are written to tempt (`writing.md`), not to sum up the recipes below.
 - **`Wine:`**, or **`Drink:`** for anything else, on its own line, one per course,
   is what the card says is poured. If there is a second choice, such as an
   alcohol-free one, put both on that line. Prices
