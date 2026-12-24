@@ -1,9 +1,12 @@
 {
   "name": "dodin",
-  "version": "0.14.1",
+  "displayName": "Dodin",
+  "version": "0.14.2",
   "description": "Turn your AI into a chef's consultant, guiding you from concept to elaborate menu: recipes, wine (also from your own shop), a timeline, a grocery list and a printable menu card. Also for one good dish tonight.",
   "author": { "name": "PIVD", "url": "https://dodin.app" },
   "homepage": "https://dodin.app",
+  "documentationUrl": "https://dodin.app/docs",
+  "supportUrl": "https://dodin.app/docs#support",
   "privacyPolicyUrl": "https://dodin.app/privacy",
   "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/pivdeu/Dodin-public",

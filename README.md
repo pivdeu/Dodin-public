@@ -7,7 +7,7 @@ Dodin turns your AI into a chef's consultant, guiding you from concept to elabor
 ## Install
 
 **Claude app** (claude.ai, desktop, mobile)
-- **Customize → Plugins → Add → Add marketplace**, enter `pivdeu/Dodin-public`, then install **dodin**. Updates arrive with the marketplace.
+- **Customize → Plugins → Add → Add marketplace**, enter `pivdeu/Dodin-public`, then install **Dodin**. Updates arrive with the marketplace.
 - Or download [dodin.zip](https://dodin.app/dodin.zip) and choose **Upload plugin** instead.
 
 **Claude Code**
